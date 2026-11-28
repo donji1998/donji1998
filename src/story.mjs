@@ -614,6 +614,53 @@ export function storyDay(prev, input, cfg) {
      [['So we hold an', '*election!*'], 2.0]], 0.3);
   }
 
+  // 9a. the bank: every resident has an account, and many people earn a little every day
+  //   start €100 · everyone €20 a day · €10 per comment (3 a day at most, so spam doesn't pay) · €50 a day with a job
+  const BANK = { start: 100, daily: 20, perComment: 10, maxComments: 3, job: 50, cost: 4000, ...(cfg.bank ?? {}) };
+  if (s.day >= (cfg.bankFrom ?? 7)) {
+    const opening = !s.bank;
+    s.bank ??= { day: s.day, accounts: {} };
+    const acc = s.bank.accounts, count = {};
+    for (const c of input.comments ?? []) { const a = input.aliases?.[c.author] ?? c.author; count[a] = (count[a] ?? 0) + 1; }
+    const holders = new Set([...Object.keys(s.citizens), ...Object.keys(count)]);
+    const hasJob = a => !!(s.jobBoard?.[a] || s.citizens[a]?.chief);
+    let paid = 0;
+    for (const a of holders) {
+      const pay = (acc[a] ? 0 : BANK.start) + BANK.daily + Math.min(count[a] ?? 0, BANK.maxComments) * BANK.perComment + (hasJob(a) ? BANK.job : 0);
+      acc[a] = { name: s.citizens[a]?.name ?? pubName.get(a.toLowerCase()) ?? pretty(a), bal: (acc[a]?.bal ?? 0) + pay, today: pay };
+      paid += pay;
+    }
+    // private subscribers we can't name get the same money, in one shared total
+    const others = Math.max(0, after - 1 - holders.size), newOthers = Math.max(0, others - (s.bank.othersN ?? 0));
+    paid += others * BANK.daily + newOthers * BANK.start;
+    s.bank.othersN = others; s.bank.paidToday = paid;
+    const rich = Object.entries(acc).sort((x, y) => y[1].bal - x[1].bal || x[1].name.localeCompare(y[1].name)).slice(0, 5);
+    const board = { kind: 'hires', icon: '🏦', title: 'RICHEST RESIDENTS', rows: rich.map(([a, r]) => ({ handle: r.name, title: money(r.bal), hue: hash(a) % 360 })), note: 'Comment every day to earn more!' };
+    if (opening) {
+      const cost = BANK.cost <= s.cash - (s.fund ?? 0) ? BANK.cost : 0;
+      const b = place({ type: 'bank', sign: { icon: '🏦', name: `${town} Bank`, handle: 'an account for everyone' } }, now + 1.3);
+      const sh = shot({ type: 'build', cam: { x: b.x + 1.8, y: 3.6, z: b.z + 4, dist: 36, pitch: 16, yaw: -12 }, cam2: { x: b.x + 1.8, y: 3.6, z: b.z + 4, dist: 33, pitch: 15, yaw: -5 },
+        actor: { x: b.x + 4.2, z: b.z + 7.4, ry: -0.4, anim: 'cheer' },
+        panel: cost ? { kind: 'price', amount: '−' + money(cost), label: `${town} Bank`, at: 1.35 } : undefined },
+      [[['And now, big news:', `${town} gets a *bank!*`], 2.4], [['Every resident gets', 'their *own account!*'], 2.2]], 0.3);
+      if (cost) { s.cash -= cost; move('cash', sh.t0 + 1.35, s.cash, 0.6); }
+      const rows = [{ icon: '🎁', label: 'Start money', amount: '+' + money(BANK.start) },
+        { icon: '🏠', label: 'Every resident', mid: 'every day', amount: '+' + money(BANK.daily) },
+        { icon: '💬', label: 'Every comment', mid: `max ${BANK.maxComments} a day`, amount: '+' + money(BANK.perComment) },
+        { icon: '💼', label: 'With a job', mid: 'every day', amount: '+' + money(BANK.job) }];
+      shot({ type: 'bank', cam: { x: b.x + 1.8, y: 3.6, z: b.z + 4, dist: 44, pitch: 22, yaw: 8 }, cam2: { x: b.x + 1.8, y: 3.6, z: b.z + 4, dist: 40, pitch: 21, yaw: 14 },
+        panel: { kind: 'rules', rows, at: [0.3, 2.3, 4.4, 6.9] } },
+      [[['Everyone starts', `with *${money(BANK.start)}!*`], 2.0], [['And every day, *every* resident', `gets *${money(BANK.daily)}…*`], 2.1],
+       [[`…plus *${money(BANK.perComment)}* for each comment,`, `up to *${BANK.maxComments}* a day!`], 2.5], [['And with a job:', `*${money(BANK.job)}* more every day!`], 2.3]], 0.3);
+    }
+    const top = rich[0]?.[1];
+    shot({ type: 'bank', cam: { x: door.x, y: 3, z: door.z, dist: 30, pitch: 14, yaw: -10 }, cam2: { x: door.x, y: 3, z: door.z, dist: 27, pitch: 13, yaw: -4 },
+      actor: { ...door, ry: 0, anim: 'look' }, panel: board },
+    [[[opening ? 'Today the bank paid' : 'Payday! The bank paid', `*${money(paid)}* to *${fmt(holders.size + others)}* residents!`], 2.6],
+     top ? [[`The richest resident:`, `*${top.name}* with *${money(top.bal)}!*`], 2.4] : null,
+     opening ? [['Save it, and soon you can', 'spend it in the *shops!*'], 2.4] : null], 0.3);
+  }
+
   // 10. answers to single comments
   // people asking for a home they already have
   for (const m of movers.filter(m => m.special && s.buildings.some(b => b.owner === m.author && b.type === ({ bunker: 'bunker', robothouse: 'robothouse', mansion: 'mansion', plane: 'planehouse', villa: 'villa' })[m.special] && b.day < s.day)))
@@ -623,7 +670,7 @@ export function storyDay(prev, input, cfg) {
     shot({ type: 'reply', cam: { x: door.x, y: 1.7, z: door.z, dist: 11, pitch: 7, yaw: 8 }, actor: { ...door, ry: 0, anim: 'look' },
       panel: { kind: 'greet', items: [{ author: r.author, text: cleanText(r.text, 64), hue: hash(r.author) % 360 }] } },
     r.kind === 'king' ? [[[`A revolution, *${rn}?*`], 1.8], [[`Leoville has no king…`, '*yet!*'], 2.2]]
-      : r.kind === 'donate' ? [[[`${r.amount ? `*€${r.amount.replace(/\s/g, '')}*` : 'A donation'}, *${rn}?*`, '*Nice try!*'], 2.0], [['Only subs, likes and comments', 'pay into the *budget!*'], 2.6]]
+      : r.kind === 'donate' ? [[[`${r.amount ? `*€${(+r.amount.replace(/[\s,]/g, '').replace(/k$/i, '') * (/k$/i.test(r.amount.trim()) ? 1000 : 1)).toLocaleString('en-US')}*` : 'A donation'}, *${rn}?*`, '*Nice try!*'], 2.0], [['Only subs, likes and comments', 'pay into the *budget!*'], 2.6]]
       : r.kind === 'storm' ? [[[`A *${r.what}*, ${rn}?!`], 1.8], [[`${who} says: *not in`, `${town}!*`], 2.0]]
       : r.kind === 'joke' ? [[[`Joke of the day`, `by *${rn}:*`], 1.8], [[`"${cleanText(r.text, 60).replace(/\?*$/, '?')}"`], 2.6], [['…we are still waiting', 'for the *punchline!*'], 2.2]]
       : r.kind === 'mentioned' ? [[[`*${rn}*: first time`, 'in a video?'], 2.0], [[`Welcome to *${town}* TV!`], 2.0]]

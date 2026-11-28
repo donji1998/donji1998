@@ -49,7 +49,8 @@ def say_text(s, lang):
     s = re.sub(r'[„“”"]', '', s)
     s = re.sub(r'@([\w.\-]+)', lambda m: re.sub(r'[._\-]+', ' ', m.group(1)), s)
     if lang == 'en':
-        s = re.sub(r'[−-]?€([\d,.]+)( million)?', lambda m: m.group(1) + (m.group(2) or '') + (' euro' if m.group(1) == '1' else ' euros'), s)
+        s = re.sub(r'€(\d+)\s?k\b', lambda m: f'€{int(m.group(1)) * 1000:,}', s)
+        s = re.sub(r'[−-]?€(\d[\d,.]*\d|\d)( million)?', lambda m: m.group(1) + (m.group(2) or '') + (' euro' if m.group(1) == '1' else ' euros'), s)
     else:
         s = re.sub(r'([\d.,]+) Millionen €', r'\1 Millionen Euro', s).replace('€', 'Euro')
     s = s.replace('&', ' and ' if lang == 'en' else ' und ').replace('+ ', 'plus ')

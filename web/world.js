@@ -361,12 +361,24 @@ function memorial(p) {
   for (const x of [-1.6, 1.6]) p.cyl(0.06, 0.06, 2.7, '#5b5650', x, 0, -0.9, 6);   // posts holding the plaque
 }
 
+// a small bank with columns, a gold coin in the pediment and a cash machine
+function bank(p) {
+  const wall = '#efe6d2', trim = '#fbf8f1';
+  p.box(11.4, 0.6, 8.4, '#cfc6b4', 0, 0, 0).box(10, 5, 6, wall, 0, 0.6, -0.8);
+  p.box(11, 0.5, 8.2, trim, 0, 5.6, 0).gable(8.4, 1.9, 11.4, '#6f7d8c', 0, 6.1, 0, Math.PI / 2);
+  for (const x of [-4.2, -1.6, 1.6, 4.2]) p.cyl(0.36, 0.42, 5, trim, x, 0.6, 3.4, 12);
+  p.box(5, 0.3, 1.4, '#d9d2c2', 0, 0, 4.7);
+  p.box(1.8, 2.8, 0.2, '#7a4a2e', 0, 0.6, 2.25).box(1.5, 2, 0.2, GLASS, -3, 1.7, 2.25).box(1.5, 2, 0.2, GLASS, 3, 1.7, 2.25);
+  p.add(new THREE.CylinderGeometry(0.6, 0.6, 0.2, 24).rotateX(Math.PI / 2), '#f2c230', 0, 7.0, 4.25);
+  p.box(1, 1.9, 0.7, '#3a3f4d', 5.0, 0.6, 4.0).box(0.7, 0.45, 0.06, '#5cb3d8', 5.0, 1.9, 4.36);
+}
+
 const BUILD = {
   house: (p, b, r) => { house(p, r, b); if (b.farm) farmPlot(p); }, block: (p, b, r) => block(p, r), tower: (p, b, r) => tower(p, r),
   mega: (p, b, r) => mega(p, r, 1), arco: (p, b, r) => mega(p, r, 1.9),
   shop: (p, b) => shop(p, b), civic: (p, b) => civic(p, b), townhall: p => townhall(p), cottage: p => cottage(p), sign: () => {},
   planehouse: (p, b) => planeHouse(p, b), villa: (p, b, r) => villa(p, r),
-  bungalow: (p, b, r) => bungalow(p, r), mansion: p => mansion(p), bunker: p => bunker(p), robothouse: p => robotHouse(p), carhouse: (p, b, r) => carHouse(p, r), pump: p => pumpHouse(p), memorial: p => memorial(p), cabin: p => cabin(p), yard: (p, b) => yard(p, b),
+  bungalow: (p, b, r) => bungalow(p, r), mansion: p => mansion(p), bunker: p => bunker(p), robothouse: p => robotHouse(p), carhouse: (p, b, r) => carHouse(p, r), pump: p => pumpHouse(p), memorial: p => memorial(p), cabin: p => cabin(p), bank: p => bank(p), yard: (p, b) => yard(p, b),
   stadium: p => stadium(p), funfair: p => funfair(p), harbor: p => harbor(p), airport: p => airport(p),
 };
 
@@ -390,6 +402,7 @@ export function buildingMesh(b) {
     else if (b.type === 'memorial') { s.scale.setScalar(0.4); s.position.set(0, 2.45, -0.85); }   // above the backrest, both lines readable
     else if (b.type === 'cabin') { s.scale.setScalar(0.5); s.position.set(0, 4.4, 3.4); }
     else if (b.type === 'mega') { s.scale.setScalar(0.62); s.position.set(0, 3.0, 7.3); }
+    else if (b.type === 'bank') { s.scale.setScalar(0.55); s.position.set(0, 5.75, 4.3); }
     else if (b.type === 'pump') { s.scale.setScalar(0.4); s.position.set(0, 3.6, 1.8); }
     else if (b.style?.feature === 'columns') s.position.set(0, 4.3, 6.5);
     else s.position.set(0, 6.35, 4.62);

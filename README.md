@@ -113,6 +113,12 @@ input by hand (see `data/demo/`) and run `npm run day -- --input my-day.json`.
     "Sushi Bar".
   - Too expensive today, or more than `maxCommentBuildsPerDay` requests? They
     go on a waiting list and are served first tomorrow.
+- **Bank accounts** (from day 7, `bankFrom` in `config.json`). Leoville Bank
+  gives every resident an account so lots of people earn a little: €100 start
+  money, €20 a day for everyone, €10 per comment (max 3 a day, so spamming
+  doesn't pay) and €50 a day with a job. Each episode shows the payday and
+  the 5 richest residents. This money is separate from the town budget;
+  change the amounts with `bank` in `config.json`.
 - **Milestones.** At 1,000 / 10,000 / … residents the city gets a landmark, and
   comments vote on which (stadium vs. funfair, harbor vs. airport).
 
