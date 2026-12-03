@@ -32,7 +32,10 @@ const WISHES = {
   amazon: { kw: /amazon/i, icon: '📦', name: 'Amazon center', cost: 90000 },
   airport: { kw: /airport|flughafen/i, icon: '✈️', name: 'airport', cost: 500000 },
   football: { kw: /football (field|pitch)|soccer (field|pitch)|stadium/i, icon: '⚽', name: 'football field', cost: 40000 },
-  power: { kw: /electricity|power ?plant|strom/i, icon: '⚡', name: 'power plant', cost: 60000 },
+  nuclear: { kw: /nuclear|uranium/i, icon: '☢️', name: 'nuclear power plant', cost: 500000 },
+  datacenter: { kw: /data ?cent(er|re)s?/i, icon: '🖥️', name: 'AI data center', cost: 300000 },
+  waterwheel: { kw: /water ?wheel/i, icon: '💧', name: 'waterwheel', cost: 1000, build: { type: 'waterwheel', utility: true } },
+  power: { kw: /electricity|(?<!nuclear )power ?plants?|strom/i, icon: '⚡', name: 'power plant', cost: 60000 },
   detector: { kw: /metal detector/i, icon: '🧲', name: 'metal detector', cost: 2000 },
   market: { kw: /\bmarket\b|supermarket|grocery/i, icon: '🛒', name: 'market', cost: 30000 },
   mine: { kw: /gold ?mine|\bmine\b.{0,15}gold/i, icon: '⛏️', name: 'gold mine', cost: 70000 },
@@ -47,7 +50,7 @@ const JOIN = /live (in|at) (the|his|her) (\w+ )?(house|home|plane|bunker|mansion
 const JOIN_WHO = /(?:live|move in|stay) with ([\p{L}]{3,15})\b/iu;
 const IAM = /\bi'?m an? ([\p{L}]{3,12})\b/iu;
 // "make me the principal", "can I be the president", "when im principal"
-const JOB = /(?:make me|can i|could i|may i|i want to|i wanna|when i'?m|let me|i'?ll|i will)\s+(?:please\s+)?(?:be\s+|b\s+)?(?:the\s+|a\s+|an\s+)?(?:(military|vice|super|big|best)\s+)?(principal|headmaster|teacher|police ?chief|sheriff|police|cop|doctor|nurse|president|mayor|government|king|queen|leader|boss|banker|farmer|firefighter|fire chief|judge)/i;
+const JOB = /(?:make me|going for|running for|run for|can i|could i|may i|i want to|i wanna|when i'?m|let me|i'?ll|i will)\s+(?:please\s+)?(?:be\s+|b\s+)?(?:the\s+|a\s+|an\s+)?(?:(military|vice|super|big|best)\s+)?(principal|headmaster|teacher|police ?chief|sheriff|police|cop|doctor|nurse|president|mayor|government|king|queen|leader|boss|banker|farmer|firefighter|fire chief|judge)/i;
 const LEADER = /president|mayor|government|king|queen|leader|boss/i;
 const JOB_ROLE = { principal: 'school', headmaster: 'school', teacher: 'school', 'police chief': 'police', policechief: 'police', sheriff: 'police', police: 'police', cop: 'police', doctor: 'hospital', nurse: 'hospital', banker: 'bank', farmer: 'farm', firefighter: 'fire', 'fire chief': 'fire', judge: 'court' };
 const NICK = /name me ([\p{L} ]{3,30}?)[.!]*$/iu;
@@ -80,7 +83,7 @@ const COLORS = [
 /** Read the comments: who moves in, who says hi, what people want built. */
 export function readComments(comments, subscribed, blocklist = []) {
   const subs = subscribed ? new Set(subscribed.map(h => cleanHandle(h).toLowerCase())) : null;
-  const movers = [], greets = [], wishes = {}, order = [], jobs = [], replies = [], family = [], promises = [], all = [], lonely = [], upgrades = [], titles = [], memorial = [], namedShops = [], jobAsks = [], saveAsk = [], devices = [];
+  const movers = [], greets = [], wishes = {}, order = [], jobs = [], replies = [], family = [], promises = [], all = [], lonely = [], upgrades = [], titles = [], memorial = [], namedShops = [], jobAsks = [], saveAsk = [], devices = [], clothes = [];
   for (const raw of comments) {
     const c = { author: cleanHandle(raw.author), text: cleanText(raw.text, 200).replace(/İ/g, 'I').replace(/ı/g, 'i').replace(/[’‘`´]/g, "'"), likes: raw.likes ?? 0, name: raw.name };
     if (!c.text || isBlocked(c, blocklist)) continue;
@@ -109,6 +112,9 @@ export function readComments(comments, subscribed, blocklist = []) {
     if (/revolution|overthrow/i.test(c.text)) replies.push({ ...c, kind: 'king' });
     if (/before gta ?(6|vi|six)\b/i.test(c.text)) replies.push({ ...c, kind: 'gta' });
     if (/\bdonat/i.test(c.text)) replies.push({ ...c, kind: 'donate', amount: c.text.match(/(\d+\s?k|\d[\d,.]*)\s?(euro|€|\$|dollar)/i)?.[1] });
+    if (/\bbeg(ging)?\b.{0,20}(euros?|money)|give me (some )?(euros|money)/i.test(c.text)) replies.push({ ...c, kind: 'beg' });
+    if (/\d+(\.\d+)? ?miles? wide|not hitting the town/i.test(c.text)) replies.push({ ...c, kind: 'storm2', miles: c.text.match(/(\d+(?:\.\d+)?) ?miles?/i)?.[1] });
+    if (/new clothes|new shoes|\bclothes\b.{0,15}shoes/i.test(c.text)) clothes.push(c);
     if (/tornado|hurricane|earthquake|meteor/i.test(c.text)) replies.push({ ...c, kind: 'storm', what: c.text.match(/tornado|hurricane|earthquake|meteor/i)[0].toLowerCase() });
     if (/what('?s| is) the difference between/i.test(c.text)) replies.push({ ...c, kind: 'joke' });
     if (/got mentioned|first time .{0,25}(mentioned|in a vid)/i.test(c.text)) replies.push({ ...c, kind: 'mentioned' });
@@ -166,9 +172,9 @@ export function readComments(comments, subscribed, blocklist = []) {
   const byAuthor = {};
   for (const c of all) byAuthor[c.author] = (byAuthor[c.author] ?? 0) + 1;
   const [topA, topN] = Object.entries(byAuthor).sort((a, b) => b[1] - a[1])[0] ?? [];
-  const flood = topN >= 20 && topN >= all.length * 0.3 ? { author: topA, n: topN, contest: all.some(c => c.author === topA && /spam contest/i.test(c.text)),
+  const flood = topN >= 15 && topN >= all.length * 0.3 ? { author: topA, n: topN, contest: all.some(c => c.author === topA && /spam contest/i.test(c.text)),
     title: all.filter(c => c.author === topA).map(c => c.text.match(/\bi am ((?:the |a )?[\w ]{0,20}spammer)/i)?.[1]).filter(Boolean).sort((a, b) => b.length - a.length)[0] } : null;
-  return { movers, greets, ranked, jobs, replies, family, order, promises, spam, all, lonely, upgrades, flood, titles, memorial, namedShops, jobAsks, saveAsk, devices };
+  return { movers, greets, ranked, jobs, replies, family, order, promises, spam, all, lonely, upgrades, flood, titles, memorial, namedShops, jobAsks, saveAsk, devices, clothes };
 }
 
 function wishInfo(w) {
@@ -190,7 +196,7 @@ export function storyDay(prev, input, cfg) {
   // so commenters who say they subscribed are believed unless input.onlySubscribers is set.
   const pub = (input.publicSubscribers ?? []).map(p => ({ handle: cleanHandle(p.handle ?? p), name: p.name ?? null }));
   const pubName = new Map(pub.map(p => [p.handle.toLowerCase(), p.name]));
-  const { movers, greets, ranked: today, jobs, replies, family, order: wishOrder, promises, spam, all, lonely, upgrades, flood, titles, memorial, namedShops, jobAsks, saveAsk, devices } = readComments((input.comments ?? []).map(c => ({ ...c, author: input.aliases?.[c.author] ?? c.author })), input.onlySubscribers ? pub.map(p => p.handle) : null, cfg.blocklist);
+  const { movers, greets, ranked: today, jobs, replies, family, order: wishOrder, promises, spam, all, lonely, upgrades, flood, titles, memorial, namedShops, jobAsks, saveAsk, devices, clothes } = readComments((input.comments ?? []).map(c => ({ ...c, author: input.aliases?.[c.author] ?? c.author })), input.onlySubscribers ? pub.map(p => p.handle) : null, cfg.blocklist);
   // wishes add up over the days: yesterday's votes still count
   const merged = new Map();
   for (const [k, e] of Object.entries(s.wishes)) merged.set(k, { key: k, votes: e.votes, by: [...e.by], label: e.label, icon: e.icon, first: e.first ?? 0 });
@@ -272,7 +278,13 @@ export function storyDay(prev, input, cfg) {
   const firstDay = (prev.people ?? []).length === 0;
   const loud = [...jobs, ...movers.filter(m => m.special), ...replies].filter((c, i, a) => a.findIndex(x => x.author === c.author) === i);
   const newChamp = flood && prev.lastFlood && prev.lastFlood.author !== flood.author;
-  const spamItems = newChamp ? all.filter(c => c.author === flood.author && /spam|challenge/i.test(c.text)).filter((c, i, a) => a.findIndex(x => x.text.toLowerCase() === c.text.toLowerCase()) === i).slice(0, 4)
+  // what the spammer keeps asking for ("nuclear power plant" again and again)
+  const floodWish = newChamp ? Object.entries(WISHES).map(([k, w]) => [k, all.filter(c => c.author === flood.author && w.kw.test(c.text)).length]).filter(([k, n]) => n >= 4 && WISHES[k].name).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
+  const floodName = flood ? s.citizens[flood.author]?.name ?? all.find(c => c.author === flood.author && c.name)?.name ?? pretty(flood.author) : null;
+  const uniq = list => list.filter((c, i, a) => a.findIndex(x => x.text.toLowerCase().replace(/[^a-z]/g, '') === c.text.toLowerCase().replace(/[^a-z]/g, '')) === i);
+  const champCrown = newChamp && all.some(c => c.author === prev.lastFlood.author && /spam crown/i.test(c.text));
+  const spamItems = newChamp ? (() => { const sp = all.filter(c => c.author === flood.author && /spam|challenge/i.test(c.text)).filter((c, i, a) => a.findIndex(x => x.text.toLowerCase() === c.text.toLowerCase()) === i);
+      return (sp.length ? sp : uniq(all.filter(c => c.author === flood.author && (!floodWish || WISHES[floodWish].kw.test(c.text)))).sort((a, b) => a.text.length - b.text.length)).slice(0, 4); })()
     : flood ? all.filter(c => c.author === flood.author && /spammer|spam contest|metal detector|lonely/i.test(c.text)).filter((c, i, a) => a.findIndex(x => (x.text.match(/spammer|contest|detector|lonely/i)?.[0] ?? x.text).toLowerCase() === (c.text.match(/spammer|contest|detector|lonely/i)?.[0] ?? c.text).toLowerCase()) === i).slice(0, 4)
     : spam ? Array.from({ length: 3 }, () => ({ author: spam.author, text: spam.text }))
     : rival ? rival.items.filter((c, i, a) => a.findIndex(x => x.text.toLowerCase() === c.text.toLowerCase()) === i).slice(0, 3) : [];
@@ -284,7 +296,9 @@ export function storyDay(prev, input, cfg) {
     : flood ? [[[`*${fmt(nComments)}* comments yesterday…`], 2.0],
         [[`…and *${flood.n}* of them`, `are from *${s.citizens[flood.author]?.name ?? all.find(c => c.author === flood.author && c.name)?.name ?? pretty(flood.author)}!*`], 2.4],
         flood.title ? [['He calls himself', `*"${flood.title}"!*`], 2.4] : null,
-        prev.lastFlood && prev.lastFlood.author !== flood.author ? [[`*${s.citizens[flood.author]?.name ?? pretty(flood.author)}* takes the spam crown`, `from *${s.citizens[prev.lastFlood.author]?.name ?? pretty(prev.lastFlood.author)}!*`], 2.6] : null,
+        floodWish ? [[`And *${floodName}* wants`, `just one thing: a *${WISHES[floodWish].name}!*`], 2.6] : null,
+        prev.lastFlood && prev.lastFlood.author !== flood.author ? [[`*${floodName}* takes the spam crown`, `from *${s.citizens[prev.lastFlood.author]?.name ?? pretty(prev.lastFlood.author)}!*`], 2.6] : null,
+        champCrown ? [[`Sorry, *${s.citizens[prev.lastFlood.author]?.name ?? pretty(prev.lastFlood.author)}!*`], 1.5] : null,
         flood.contest ? [['He wants a comment', 'spam *contest…*'], 2.0] : null,
         flood.contest ? [['…but he already *won!*'], 1.6] : null,
         [['Still, that\'s', `*${money(flood.n * eco.perComment)}* for the town!`], 2.2]]
@@ -434,6 +448,25 @@ export function storyDay(prev, input, cfg) {
     own.push(m);
   }
 
+  // 6b2. someone who just wants to live here moves in with a home owner who feels lonely
+  let lonelyHosted = null;
+  if (s.day >= 7) {
+    const hostA = lonely[0]?.author ?? prev.roommateWanted;
+    const host = hostA && [...s.buildings].reverse().find(b => b.owner === hostA && b.type !== 'yard');
+    const m = host && movers.find(m => !m.special && !m.joinWho && !m.joinWhat && !m.withLeo && m.author !== hostA && !own.includes(m) && !/^(Home owner|Roommate)/.test(String(s.citizens[m.author]?.title ?? '')));
+    if (m) {
+      const hostName = s.citizens[hostA]?.name ?? pretty(hostA), name = nameOf(m), ask = lonely.find(l => l.author === hostA);
+      const sh = shot({ type: 'join', cam: { x: host.x + 2, y: 3, z: host.z + 6, dist: 34, pitch: 14, yaw: 10 }, cam2: { x: host.x + 2, y: 3, z: host.z + 6, dist: 31, pitch: 13, yaw: 4 },
+        panel: { kind: 'greet', items: [...(ask ? [ask] : []), m].map(c => ({ author: c.author, text: cleanText(c.text, 64), hue: hash(c.author) % 360 })) } },
+      [ask ? [[`*${hostName}* is lonely`, 'and wants a *roommate…*'], 2.4] : null, [[`…and *${name}* just wants`, 'to live here!'], 2.2],
+       [[`So *${name}* moves in`, `with *${hostName}!*`], 2.2], [[`*${hostName}* is not`, '*lonely* anymore!'], 2.2]], 0.3);
+      const p = person(m, host.x + 6.2, host.z + 8.4, sh.t0 + 4.8, -0.3, 'Roommate of ' + hostName);
+      tags.push({ x: p.x, y: 3.0, z: p.z, text: p.name, sub: 'roommate', t0: sh.t0 + 5.0, t1: sh.t1 });
+      own.push(m); lonelyHosted = hostA;
+      if (s.roommateWanted === hostA) delete s.roommateWanted;
+    }
+  }
+
   // 6c. "X is my TV's account, can it live with me" – the device moves in with its owner
   for (const d of devices.slice(0, 1)) {
     const host = [...s.buildings].reverse().find(b => b.owner === d.author);
@@ -502,14 +535,19 @@ export function storyDay(prev, input, cfg) {
   const top = want.find(w => !built.includes(w.key) && !(w.role && s.buildings.some(b => b.role === w.role)));
   if (top?.build && top.cost <= s.cash) buildWish(top);
   // small things for everyone (a water pump…) are built right away when we can pay for them
-  for (const w of want.filter(w => w.build?.utility && !built.includes(w.key) && w.cost <= s.cash && !s.buildings.some(b => b.type === w.build.type))) {
+  for (const w of want.filter(w => w.build?.utility && !built.includes(w.key) && w.cost <= s.cash - (s.fund ?? 0) && !s.buildings.some(b => b.type === w.build.type))) {
     const t0 = now, credit = w.by[0], cname = s.citizens[credit]?.name ?? pretty(credit);
-    const spot = { x: -88.5, z: 46 };   // on the east bank of the stream, away from the village sign
-    s.buildings.push({ id: s.seq++, type: w.build.type, x: spot.x, z: spot.z, ry: -0.4, day: s.day, sign: { icon: w.icon, name: cap(w.name), handle: 'idea: ' + credit }, _at: t0 + 1.3 });
-    const sh = shot({ type: 'build', cam: { x: spot.x, y: 2, z: spot.z + 2, dist: 26, pitch: 18, yaw: -14 }, cam2: { x: spot.x, y: 2, z: spot.z + 2, dist: 23, pitch: 16, yaw: -6 },
+    // the pump on the east bank of the stream, away from the village sign; the waterwheel further down, its wheel in the water
+    const spot = w.key === 'waterwheel' ? { x: -96.5, z: 58 } : { x: -88.5, z: 46 };
+    s.buildings.push({ id: s.seq++, type: w.build.type, x: spot.x, z: spot.z, ry: w.key === 'waterwheel' ? 0 : -0.4, day: s.day, sign: { icon: w.icon, name: cap(w.name), handle: 'idea: ' + credit }, _at: t0 + 1.3 });
+    const wheel = w.key === 'waterwheel';
+    const sh = shot({ type: 'build', cam: wheel ? { x: spot.x - 2.5, y: 2, z: spot.z, dist: 34, pitch: 20, yaw: -38 } : { x: spot.x, y: 2, z: spot.z + 2, dist: 26, pitch: 18, yaw: -14 },
+      cam2: wheel ? { x: spot.x - 2.5, y: 2, z: spot.z, dist: 30, pitch: 18, yaw: -28 } : { x: spot.x, y: 2, z: spot.z + 2, dist: 23, pitch: 16, yaw: -6 },
       actor: w.key === 'pump' ? { x: spot.x + 3.2, z: spot.z + 3.4, ry: -0.6, anim: 'cheer', bucket: true } : undefined,
       panel: { kind: 'price', amount: '−' + money(w.cost), label: cap(w.name), at: 1.35 } },
-    [[[`*${cname}* wished for`, `a *${lc(w)}…*`], 2.2], [[w.key === 'pump' ? `No more buckets for *${who}!*` : 'Here it is!'], 1.9]], 0.3);
+    w.key === 'waterwheel' ? [[[`*${cname}* wants a *waterwheel*`, 'to power the town!'], 2.4], [[`Here it is, for just *${money(w.cost)}!*`], 2.2],
+        merged.has('nuclear') ? [['Way cheaper than a', '*nuclear power plant!*'], 2.2] : null]
+      : [[[`*${cname}* wished for`, `a *${lc(w)}…*`], 2.2], [[w.key === 'pump' ? `No more buckets for *${who}!*` : 'Here it is!'], 1.9]], 0.3);
     tags.push({ x: spot.x, y: 4.5, z: spot.z + 2, text: 'Idea: ' + credit, t0: t0 + 1.9, t1: sh.t1 });
     s.cash -= w.cost; move('cash', t0 + 1.35, s.cash, 0.6);
     built.push(w.key);
@@ -592,8 +630,13 @@ export function storyDay(prev, input, cfg) {
     const cands = s.election.candidates, votes = s.election.votes, total = Object.values(votes).reduce((a, b) => a + b, 0);
     shot({ type: 'election', cam: { x: door.x, y: 3, z: door.z, dist: 30, pitch: 14, yaw: -10 }, cam2: { x: door.x, y: 3, z: door.z, dist: 27, pitch: 13, yaw: -4 },
       actor: { ...door, ry: 0, anim: 'look' },
-      panel: { kind: 'hires', icon: '🗳️', title: 'ELECTION: WHO LEADS LEOVILLE?', rows: cands.slice(0, 7).map(c => ({ handle: c.name, title: `${votes[c.author] ?? 0} vote${(votes[c.author] ?? 0) === 1 ? '' : 's'} · ${c.word}`, hue: hash(c.author) % 360 })), note: 'Reply with a name to vote!' } },
+      // more than 7 candidates: today's newcomers first, then whoever has the most votes
+      panel: { kind: 'hires', icon: '🗳️', title: 'ELECTION: WHO LEADS LEOVILLE?', rows: (cands.length > 7 ? [...cands.filter(c => fresh.some(f => f.author === c.author)), ...cands.filter(c => !fresh.some(f => f.author === c.author)).sort((a, b) => (votes[b.author] ?? 0) - (votes[a.author] ?? 0))] : cands).slice(0, 7).map(c => ({ handle: c.name, title: `${votes[c.author] ?? 0} vote${(votes[c.author] ?? 0) === 1 ? '' : 's'} · ${c.word}`, hue: hash(c.author) % 360 })), note: 'Reply with a name to vote!' } },
     [fresh.length ? [[names(fresh.map(nameOf)), `${fresh.length > 1 ? 'want' : 'wants'} to be *${fresh.length > 1 ? 'president' : fresh[0].word}* too!`], 2.6] : null,
+     ...(() => {   // a candidate who keeps writing "Vote 1", "Vote 2"…
+       const sv = cands.map(c => [c, all.filter(x => x.author === c.author && /^\s*vote ?\d*\s*$/i.test(x.text)).length]).find(([, n]) => n >= 2);
+       return sv ? [[[`*${sv[0].name}* wrote *"Vote"* ${sv[1]} times…`], 2.4], [['Nice try, but you can\'t', 'vote for *yourself!*'], 2.2]] : [];
+     })(),
      [[`The election has`, `*${cands.length}* candidates now!`], 2.2],
      ...(() => {
        if (!total) return [[['No votes yet:', 'reply with a *name* to vote!'], 2.6]];
@@ -658,7 +701,24 @@ export function storyDay(prev, input, cfg) {
       actor: { ...door, ry: 0, anim: 'look' }, panel: board },
     [[[opening ? 'Today the bank paid' : 'Payday! The bank paid', `*${money(paid)}* to *${fmt(holders.size + others)}* residents!`], 2.6],
      top ? [[`The richest resident:`, `*${top.name}* with *${money(top.bal)}!*`], 2.4] : null,
-     opening ? [['Save it, and soon you can', 'spend it in the *shops!*'], 2.4] : null], 0.3);
+     opening && !clothes.length ? [['Save it, and soon you can', 'spend it in the *shops!*'], 2.4] : null], 0.3);
+    // the first thing bought with bank money: new clothes ("can I get new clothes and shoes")
+    const OUTFIT = { cost: 60, colors: { hood: '#ffd24a', hat: '#1d2233', pants: '#2f6fd6' } };
+    for (const c of clothes.filter((x, i, a) => a.findIndex(y => y.author === x.author) === i).slice(0, 1)) {
+      const a = acc[c.author], k = oldPeople.findIndex(o => o.id === c.author);
+      if (!a || a.bal < OUTFIT.cost || k < 0) continue;
+      const old = oldPeople[k], cn = a.name;
+      // step out in front of the crowd onto the road, so the camera sees the change
+      let nx = old.x, nz = 10.8;
+      for (const dx of [0, 1.4, -1.4, 2.8, -2.8, 4.2]) if (!taken(old.x + dx, nz)) { nx = old.x + dx; break; }
+      const sh = shot({ type: 'shopping', cam: { x: nx, y: 1.6, z: nz, dist: 9, pitch: 8, yaw: -10 }, cam2: { x: nx, y: 1.6, z: nz, dist: 8, pitch: 7, yaw: 2 },
+        panel: { kind: 'greet', items: [{ author: c.author, text: cleanText(c.text, 64), hue: hash(c.author) % 360 }] } },
+      [[[`*${cn}* wants new clothes`, 'and *shoes…*'], 2.2], [['Paid from the', `bank account: *−${money(OUTFIT.cost)}!*`], 2.4], [[`Looking good, *${cn}!*`], 1.8]], 0.3);
+      old.gone = sh.t0;   // old spot is left; on the road the old outfit swaps for the new one
+      people.push({ ...old, x: nx, z: nz, at: sh.t0 + 0.05, gone: sh.t0 + 2.6, keep: false });
+      people.push({ ...old, x: nx, z: nz, gone: undefined, at: sh.t0 + 2.6, colors: { ...old.colors, ...OUTFIT.colors } });
+      a.bal -= OUTFIT.cost; a.spent = (a.spent ?? 0) + OUTFIT.cost;
+    }
   }
 
   // 10. answers to single comments
@@ -670,7 +730,9 @@ export function storyDay(prev, input, cfg) {
     shot({ type: 'reply', cam: { x: door.x, y: 1.7, z: door.z, dist: 11, pitch: 7, yaw: 8 }, actor: { ...door, ry: 0, anim: 'look' },
       panel: { kind: 'greet', items: [{ author: r.author, text: cleanText(r.text, 64), hue: hash(r.author) % 360 }] } },
     r.kind === 'king' ? [[[`A revolution, *${rn}?*`], 1.8], [[`Leoville has no king…`, '*yet!*'], 2.2]]
-      : r.kind === 'donate' ? [[[`${r.amount ? `*€${(+r.amount.replace(/[\s,]/g, '').replace(/k$/i, '') * (/k$/i.test(r.amount.trim()) ? 1000 : 1)).toLocaleString('en-US')}*` : 'A donation'}, *${rn}?*`, '*Nice try!*'], 2.0], [['Only subs, likes and comments', 'pay into the *budget!*'], 2.6]]
+      : r.kind === 'donate' ? [[[`${r.amount ? `*€${(+r.amount.replace(/[\s,]/g, '').replace(/k$/i, '') * (/k$/i.test(r.amount.trim()) ? 1000 : 1)).toLocaleString('en-US')}*` : 'A donation'}, *${rn}?*`, '*Nice try!*'], 2.0], s.bank?.accounts?.[r.author] ? [[`Your bank account only has`, `*${money(s.bank.accounts[r.author].bal)}!*`], 2.4] : [['Only subs, likes and comments', 'pay into the *budget!*'], 2.6]]
+      : r.kind === 'beg' ? [[[`*${rn}* wants to beg`, 'for *euros…*'], 2.0], s.bank ? [['Good news: the *bank*', 'pays *everyone* now!'], 2.4] : [['Comment more, and the', '*town* gets euros!'], 2.4]]
+      : r.kind === 'storm2' ? [[[r.miles ? `"Only" *${r.miles} miles* wide, ${rn}?` : `It's not hitting the town, *${rn}?*`], 2.2], [[`${who} still says:`, '*no tornado!*'], 2.0]]
       : r.kind === 'storm' ? [[[`A *${r.what}*, ${rn}?!`], 1.8], [[`${who} says: *not in`, `${town}!*`], 2.0]]
       : r.kind === 'joke' ? [[[`Joke of the day`, `by *${rn}:*`], 1.8], [[`"${cleanText(r.text, 60).replace(/\?*$/, '?')}"`], 2.6], [['…we are still waiting', 'for the *punchline!*'], 2.2]]
       : r.kind === 'mentioned' ? [[[`*${rn}*: first time`, 'in a video?'], 2.0], [[`Welcome to *${town}* TV!`], 2.0]]
@@ -697,7 +759,7 @@ export function storyDay(prev, input, cfg) {
   }
 
   // 10b. a home owner who feels lonely asks for a roommate
-  for (const l of lonely.filter((x, i, a) => a.findIndex(y => y.author === x.author) === i).slice(0, 1)) {
+  for (const l of lonely.filter((x, i, a) => a.findIndex(y => y.author === x.author) === i && x.author !== lonelyHosted).slice(0, 1)) {
     const home = [...s.buildings].reverse().find(b => b.owner === l.author);
     if (!home) continue;
     const ln = s.citizens[l.author]?.name ?? nameOf(l), kind = home.type === 'robothouse' ? 'robot house' : home.type === 'planehouse' ? 'plane house' : home.type === 'bunker' ? 'bunker' : 'house';
@@ -753,6 +815,6 @@ export function storyDay(prev, input, cfg) {
       roommates: mates.map(m => m.author), ownHouses: own.map(m => m.author), wishes: want.map(w => `${w.name} ${w.votes}`), jobs: jobs.map(j => `${j.author}:${j.role}`), election: s.election?.candidates.map(c => c.author) },
   };
   for (const b of s.buildings) delete b._at;
-  s.people = [...oldPeople, ...people.map(({ at, ...p }) => p)];
+  s.people = [...oldPeople.filter(p => p.gone == null), ...people.filter(p => p.keep !== false).map(({ at, gone, keep, ...p }) => p)];
   return { state: s, episode: ep };
 }

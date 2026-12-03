@@ -134,6 +134,7 @@ def retime(ep, narrate):
     for g in ep.get('tags', []): g['t0'], g['t1'] = r(g['t0']), r(g['t1'])
     for pp in ep.get('people', []):
         if pp.get('at') is not None: pp['at'] = r(pp['at'])
+        if pp.get('gone') is not None: pp['gone'] = r(pp['gone'])
     if ep.get('homesFrom') is not None: ep['homesFrom'] = r(ep['homesFrom'])
     ep['shots'][-1]['t1'] = round(cur, 3)
     ep['duration'] = round(cur, 2)

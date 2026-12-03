@@ -373,12 +373,24 @@ function bank(p) {
   p.box(1, 1.9, 0.7, '#3a3f4d', 5.0, 0.6, 4.0).box(0.7, 0.45, 0.06, '#5cb3d8', 5.0, 1.9, 4.36);
 }
 
+// a little mill on the bank of the stream, its wooden wheel turning in the water
+function waterWheel(p) {
+  const wood = '#8a5a3a', dark = '#5e3d27';
+  p.box(5, 3.2, 4.4, '#d9c7a0', 0, 0, 0).gable(5.6, 1.8, 5, '#7a4a2e', 0, 3.2, 0);
+  p.box(1.1, 2, 0.15, '#4a3a2c', 0.8, 0, 2.25).box(1.1, 0.9, 0.15, GLASS, -1.2, 1.5, 2.25);
+  const cx = -3.4, cy = 2.1, R = 2.3;
+  p.add(new THREE.CylinderGeometry(0.22, 0.22, 1.9, 8).rotateZ(Math.PI / 2), dark, cx + 0.5, cy, 0);
+  for (const x of [cx - 0.35, cx + 0.35]) p.add(new THREE.TorusGeometry(R, 0.13, 6, 24).rotateY(Math.PI / 2), wood, x, cy, 0);
+  for (let k = 0; k < 4; k++) p.add(new THREE.BoxGeometry(0.12, 2 * R, 0.16).rotateX(k * Math.PI / 4), dark, cx, cy, 0);
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; p.add(new THREE.BoxGeometry(0.9, 0.12, 0.55).rotateX(-a), wood, cx, cy + Math.sin(a) * R, Math.cos(a) * R); }
+}
+
 const BUILD = {
   house: (p, b, r) => { house(p, r, b); if (b.farm) farmPlot(p); }, block: (p, b, r) => block(p, r), tower: (p, b, r) => tower(p, r),
   mega: (p, b, r) => mega(p, r, 1), arco: (p, b, r) => mega(p, r, 1.9),
   shop: (p, b) => shop(p, b), civic: (p, b) => civic(p, b), townhall: p => townhall(p), cottage: p => cottage(p), sign: () => {},
   planehouse: (p, b) => planeHouse(p, b), villa: (p, b, r) => villa(p, r),
-  bungalow: (p, b, r) => bungalow(p, r), mansion: p => mansion(p), bunker: p => bunker(p), robothouse: p => robotHouse(p), carhouse: (p, b, r) => carHouse(p, r), pump: p => pumpHouse(p), memorial: p => memorial(p), cabin: p => cabin(p), bank: p => bank(p), yard: (p, b) => yard(p, b),
+  bungalow: (p, b, r) => bungalow(p, r), mansion: p => mansion(p), bunker: p => bunker(p), robothouse: p => robotHouse(p), carhouse: (p, b, r) => carHouse(p, r), pump: p => pumpHouse(p), memorial: p => memorial(p), cabin: p => cabin(p), bank: p => bank(p), waterwheel: p => waterWheel(p), yard: (p, b) => yard(p, b),
   stadium: p => stadium(p), funfair: p => funfair(p), harbor: p => harbor(p), airport: p => airport(p),
 };
 
@@ -403,6 +415,7 @@ export function buildingMesh(b) {
     else if (b.type === 'cabin') { s.scale.setScalar(0.5); s.position.set(0, 4.4, 3.4); }
     else if (b.type === 'mega') { s.scale.setScalar(0.62); s.position.set(0, 3.0, 7.3); }
     else if (b.type === 'bank') { s.scale.setScalar(0.55); s.position.set(0, 5.75, 4.3); }
+    else if (b.type === 'waterwheel') { s.scale.setScalar(0.42); s.position.set(1.2, 4.0, 2.4); }
     else if (b.type === 'pump') { s.scale.setScalar(0.4); s.position.set(0, 3.6, 1.8); }
     else if (b.style?.feature === 'columns') s.position.set(0, 4.3, 6.5);
     else s.position.set(0, 6.35, 4.62);

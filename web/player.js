@@ -428,7 +428,7 @@ function renderAt(t) {
   hero.rotation.y = act.ry ?? 0;
   hero.pose(t, act.anim, act);
   for (const { p, f, ph } of folk) {
-    const k = p.at == null ? 1 : (t - p.at) / 0.35;
+    const k = p.gone != null && t >= p.gone ? 0 : p.at == null ? 1 : (t - p.at) / 0.35;   // gone: changed clothes or moved away
     f.visible = k > 0; if (k <= 0) continue;
     f.scale.setScalar(easeBack(clamp(k)));
     const fresh = p.at != null && t - p.at < 1.8;

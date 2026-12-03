@@ -1,0 +1,3136 @@
+{
+ "version": 1,
+ "day": 7,
+ "city": "Leoville",
+ "lang": "en",
+ "locale": "en-US",
+ "mayor": "Leo",
+ "hud": {
+  "cash": "BUDGET",
+  "residents": "RESIDENTS",
+  "day": "DAY",
+  "housing": "HOMES",
+  "full": "full",
+  "tents": "sleeping in tents",
+  "free": "free"
+ },
+ "duration": 125.1,
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 2.3000000000000003,
+   "type": "intro",
+   "cam": {
+    "x": 0,
+    "z": 17.4,
+    "dist": 1073,
+    "pitch": 62,
+    "yaw": 0
+   },
+   "cam2": {
+    "x": 0,
+    "z": 17.4,
+    "dist": 1000.5,
+    "pitch": 62,
+    "yaw": 0
+   },
+   "ring": {
+    "x": 5,
+    "z": 6,
+    "r": 62
+   },
+   "captions": [
+    {
+     "lines": [
+      "Day *7* in",
+      "*Leoville!*"
+     ],
+     "t0": 0.1,
+     "t1": 2.3000000000000003
+    }
+   ]
+  },
+  {
+   "t0": 2.3000000000000003,
+   "t1": 15.7,
+   "type": "greet",
+   "cam": {
+    "x": 30.5,
+    "y": 1.7,
+    "z": 5.3,
+    "dist": 11,
+    "pitch": 7,
+    "yaw": -8
+   },
+   "cam2": {
+    "x": 30.5,
+    "y": 1.7,
+    "z": 5.3,
+    "dist": 9.5,
+    "pitch": 6,
+    "yaw": 4
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "wave"
+   },
+   "panel": {
+    "kind": "greet",
+    "items": [
+     {
+      "author": "@StephanieDurkin",
+      "text": "nuclear power plant",
+      "hue": 113
+     },
+     {
+      "author": "@StephanieDurkin",
+      "text": "start a uranium mine",
+      "hue": 113
+     },
+     {
+      "author": "@StephanieDurkin",
+      "text": "make a nuclear power plant",
+      "hue": 113
+     },
+     {
+      "author": "@StephanieDurkin",
+      "text": "@tamineeshinasharkey7057 nuclear power plant.",
+      "hue": 113
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "*51* comments yesterday…"
+     ],
+     "t0": 2.4000000000000004,
+     "t1": 4.4
+    },
+    {
+     "lines": [
+      "…and *16* of them",
+      "are from *Stephanie!*"
+     ],
+     "t0": 4.4,
+     "t1": 6.800000000000001
+    },
+    {
+     "lines": [
+      "And *Stephanie* wants",
+      "just one thing: a *nuclear power plant!*"
+     ],
+     "t0": 6.800000000000001,
+     "t1": 9.4
+    },
+    {
+     "lines": [
+      "*Stephanie* takes the spam crown",
+      "from *Taminee!*"
+     ],
+     "t0": 9.4,
+     "t1": 12
+    },
+    {
+     "lines": [
+      "Sorry, *Taminee!*"
+     ],
+     "t0": 12,
+     "t1": 13.5
+    },
+    {
+     "lines": [
+      "Still, that's",
+      "*€32* for the town!"
+     ],
+     "t0": 13.5,
+     "t1": 15.7
+    }
+   ]
+  },
+  {
+   "t0": 15.7,
+   "t1": 19.999999999999996,
+   "type": "followers",
+   "cam": {
+    "x": 18,
+    "z": 2,
+    "dist": 75,
+    "pitch": 36,
+    "yaw": -12
+   },
+   "cam2": {
+    "x": 14,
+    "z": 4,
+    "dist": 68,
+    "pitch": 38,
+    "yaw": -6
+   },
+   "panel": {
+    "kind": "followers",
+    "title": "RESIDENTS",
+    "y": "YESTERDAY",
+    "t": "TODAY",
+    "from": 122,
+    "to": 137,
+    "c0": 2.1,
+    "c1": 3.1
+   },
+   "captions": [
+    {
+     "lines": [
+      "Yesterday: *122* residents."
+     ],
+     "t0": 15.799999999999999,
+     "t1": 17.799999999999997
+    },
+    {
+     "lines": [
+      "Today, we are *137!*"
+     ],
+     "t0": 17.799999999999997,
+     "t1": 19.999999999999996
+    }
+   ]
+  },
+  {
+   "t0": 19.999999999999996,
+   "t1": 23.099999999999998,
+   "type": "income",
+   "cam": {
+    "x": 6,
+    "z": 8,
+    "dist": 62,
+    "pitch": 46,
+    "yaw": 10
+   },
+   "cam2": {
+    "x": 2,
+    "z": 8,
+    "dist": 58,
+    "pitch": 46,
+    "yaw": 14
+   },
+   "panel": {
+    "kind": "income",
+    "rows": [
+     {
+      "icon": "👤",
+      "label": "15 new subscribers",
+      "amount": "+€15,000"
+     },
+     {
+      "icon": "❤️",
+      "label": "11 likes",
+      "amount": "+€11"
+     },
+     {
+      "icon": "💬",
+      "label": "51 comments",
+      "amount": "+€102"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "That brings",
+      "*€15,113* into the budget!"
+     ],
+     "t0": 20.099999999999998,
+     "t1": 23.099999999999998
+    }
+   ]
+  },
+  {
+   "t0": 23.099999999999998,
+   "t1": 25.4,
+   "type": "build",
+   "cam": {
+    "x": 78.3,
+    "y": 3.6,
+    "z": 28,
+    "dist": 36,
+    "pitch": 16,
+    "yaw": -12
+   },
+   "cam2": {
+    "x": 78.3,
+    "y": 3.6,
+    "z": 28,
+    "dist": 33,
+    "pitch": 15,
+    "yaw": -5
+   },
+   "panel": {
+    "kind": "price",
+    "amount": "−€3,000",
+    "label": "Minijr's house",
+    "at": 0.55
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Minijr* gets",
+      "a *house!*"
+     ],
+     "t0": 23.2,
+     "t1": 25.2
+    }
+   ]
+  },
+  {
+   "t0": 25.4,
+   "t1": 27.7,
+   "type": "build",
+   "cam": {
+    "x": -29.7,
+    "y": 3.6,
+    "z": 28,
+    "dist": 36,
+    "pitch": 16,
+    "yaw": -12
+   },
+   "cam2": {
+    "x": -29.7,
+    "y": 3.6,
+    "z": 28,
+    "dist": 33,
+    "pitch": 15,
+    "yaw": -5
+   },
+   "panel": {
+    "kind": "price",
+    "amount": "−€3,000",
+    "label": "Terry's house",
+    "at": 0.55
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Terry* gets",
+      "a *house!*"
+     ],
+     "t0": 25.5,
+     "t1": 27.5
+    }
+   ]
+  },
+  {
+   "t0": 27.7,
+   "t1": 30.700000000000003,
+   "type": "queue",
+   "cam": {
+    "x": 8,
+    "z": 0,
+    "dist": 120,
+    "pitch": 46,
+    "yaw": -6
+   },
+   "cam2": {
+    "x": 8,
+    "z": 0,
+    "dist": 112,
+    "pitch": 46,
+    "yaw": 0
+   },
+   "panel": {
+    "kind": "hires",
+    "icon": "🏗️",
+    "title": "YOUR HOME COMES NEXT",
+    "rows": [
+     {
+      "handle": "Iain",
+      "title": "tower",
+      "hue": 14
+     },
+     {
+      "handle": "Ishan",
+      "title": "little shack",
+      "hue": 109
+     },
+     {
+      "handle": "Veeranuch",
+      "title": "house",
+      "hue": 2
+     },
+     {
+      "handle": "Amirali",
+      "title": "forest cabin",
+      "hue": 87
+     }
+    ],
+    "more": 1,
+    "note": "Built first next time!"
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Iain*, *Ishan* and *Veeranuch*:",
+      "your homes come *next!*"
+     ],
+     "t0": 27.8,
+     "t1": 30.400000000000002
+    }
+   ]
+  },
+  {
+   "t0": 30.700000000000003,
+   "t1": 40.10000000000001,
+   "type": "join",
+   "cam": {
+    "x": 93.5,
+    "y": 3,
+    "z": 6,
+    "dist": 34,
+    "pitch": 14,
+    "yaw": 10
+   },
+   "cam2": {
+    "x": 93.5,
+    "y": 3,
+    "z": 6,
+    "dist": 31,
+    "pitch": 13,
+    "yaw": 4
+   },
+   "panel": {
+    "kind": "greet",
+    "items": [
+     {
+      "author": "@thomasrichardson8510",
+      "text": "I want that burger shop worker I recommended! Also can I have s…",
+      "hue": 232
+     },
+     {
+      "author": "@LouiePlayz235",
+      "text": "Can I live here pls",
+      "hue": 217
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Thomas* is lonely",
+      "and wants a *roommate…*"
+     ],
+     "t0": 30.800000000000004,
+     "t1": 33.2
+    },
+    {
+     "lines": [
+      "…and *LouiePlayz* just wants",
+      "to live here!"
+     ],
+     "t0": 33.2,
+     "t1": 35.400000000000006
+    },
+    {
+     "lines": [
+      "So *LouiePlayz* moves in",
+      "with *Thomas!*"
+     ],
+     "t0": 35.400000000000006,
+     "t1": 37.60000000000001
+    },
+    {
+     "lines": [
+      "*Thomas* is not",
+      "*lonely* anymore!"
+     ],
+     "t0": 37.60000000000001,
+     "t1": 39.80000000000001
+    }
+   ]
+  },
+  {
+   "t0": 40.10000000000001,
+   "t1": 45.70000000000001,
+   "type": "movein",
+   "cam": {
+    "x": 52.5,
+    "y": 2.4,
+    "z": 7,
+    "dist": 22,
+    "pitch": 13,
+    "yaw": -8
+   },
+   "cam2": {
+    "x": 52.5,
+    "y": 2.4,
+    "z": 7,
+    "dist": 20,
+    "pitch": 12,
+    "yaw": -2
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Ayo*, *Alge-Bruh* and *10 more*",
+      "move into the *apartment block!*"
+     ],
+     "t0": 40.20000000000001,
+     "t1": 42.80000000000001
+    },
+    {
+     "lines": [
+      "Welcome *Ivy*, *DK* and *HisYTXbox*!"
+     ],
+     "t0": 42.80000000000001,
+     "t1": 45.40000000000001
+    }
+   ]
+  },
+  {
+   "t0": 45.70000000000001,
+   "t1": 52.90000000000001,
+   "type": "build",
+   "cam": {
+    "x": -99,
+    "y": 2,
+    "z": 58,
+    "dist": 34,
+    "pitch": 20,
+    "yaw": -38
+   },
+   "cam2": {
+    "x": -99,
+    "y": 2,
+    "z": 58,
+    "dist": 30,
+    "pitch": 18,
+    "yaw": -28
+   },
+   "panel": {
+    "kind": "price",
+    "amount": "−€1,000",
+    "label": "Waterwheel",
+    "at": 1.35
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Not14redmi* wants a *waterwheel*",
+      "to power the town!"
+     ],
+     "t0": 45.80000000000001,
+     "t1": 48.20000000000001
+    },
+    {
+     "lines": [
+      "Here it is, for just *€1,000!*"
+     ],
+     "t0": 48.20000000000001,
+     "t1": 50.40000000000001
+    },
+    {
+     "lines": [
+      "Way cheaper than a",
+      "*nuclear power plant!*"
+     ],
+     "t0": 50.40000000000001,
+     "t1": 52.600000000000016
+    }
+   ]
+  },
+  {
+   "t0": 52.90000000000001,
+   "t1": 67.30000000000001,
+   "type": "election",
+   "cam": {
+    "x": 30.5,
+    "y": 3,
+    "z": 5.3,
+    "dist": 30,
+    "pitch": 14,
+    "yaw": -10
+   },
+   "cam2": {
+    "x": 30.5,
+    "y": 3,
+    "z": 5.3,
+    "dist": 27,
+    "pitch": 13,
+    "yaw": -4
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "look"
+   },
+   "panel": {
+    "kind": "hires",
+    "icon": "🗳️",
+    "title": "ELECTION: WHO LEADS LEOVILLE?",
+    "rows": [
+     {
+      "handle": "Alge-Bruh",
+      "title": "0 votes · president",
+      "hue": 251
+     },
+     {
+      "handle": "Divish",
+      "title": "3 votes · government",
+      "hue": 330
+     },
+     {
+      "handle": "doodle",
+      "title": "2 votes · president",
+      "hue": 38
+     },
+     {
+      "handle": "Alex",
+      "title": "1 vote · president",
+      "hue": 239
+     },
+     {
+      "handle": "Iknowlightyagamiiskira",
+      "title": "0 votes · president",
+      "hue": 214
+     },
+     {
+      "handle": "illegal football player",
+      "title": "0 votes · military president",
+      "hue": 151
+     },
+     {
+      "handle": "Kalilay",
+      "title": "0 votes · president",
+      "hue": 5
+     }
+    ],
+    "note": "Reply with a name to vote!"
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Alge-Bruh*",
+      "wants to be *president* too!"
+     ],
+     "t0": 53.000000000000014,
+     "t1": 55.600000000000016
+    },
+    {
+     "lines": [
+      "*Alge-Bruh* wrote *\"Vote\"* 3 times…"
+     ],
+     "t0": 55.600000000000016,
+     "t1": 58.000000000000014
+    },
+    {
+     "lines": [
+      "Nice try, but you can't",
+      "vote for *yourself!*"
+     ],
+     "t0": 58.000000000000014,
+     "t1": 60.20000000000002
+    },
+    {
+     "lines": [
+      "The election has",
+      "*8* candidates now!"
+     ],
+     "t0": 60.20000000000002,
+     "t1": 62.40000000000002
+    },
+    {
+     "lines": [
+      "*Divish* leads",
+      "with *3 votes!*"
+     ],
+     "t0": 62.40000000000002,
+     "t1": 65.00000000000001
+    },
+    {
+     "lines": [
+      "Reply with a *name*",
+      "to vote!"
+     ],
+     "t0": 65.00000000000001,
+     "t1": 67.00000000000001
+    }
+   ]
+  },
+  {
+   "t0": 67.30000000000001,
+   "t1": 72.30000000000001,
+   "type": "build",
+   "cam": {
+    "x": 93.3,
+    "y": 3.6,
+    "z": 28,
+    "dist": 36,
+    "pitch": 16,
+    "yaw": -12
+   },
+   "cam2": {
+    "x": 93.3,
+    "y": 3.6,
+    "z": 28,
+    "dist": 33,
+    "pitch": 15,
+    "yaw": -5
+   },
+   "actor": {
+    "x": 95.7,
+    "z": 31.4,
+    "ry": -0.4,
+    "anim": "cheer"
+   },
+   "captions": [
+    {
+     "lines": [
+      "And now, big news:",
+      "Leoville gets a *bank!*"
+     ],
+     "t0": 67.4,
+     "t1": 69.80000000000001
+    },
+    {
+     "lines": [
+      "Every resident gets",
+      "their *own account!*"
+     ],
+     "t0": 69.80000000000001,
+     "t1": 72.00000000000001
+    }
+   ]
+  },
+  {
+   "t0": 72.30000000000001,
+   "t1": 81.6,
+   "type": "bank",
+   "cam": {
+    "x": 93.3,
+    "y": 3.6,
+    "z": 28,
+    "dist": 44,
+    "pitch": 22,
+    "yaw": 8
+   },
+   "cam2": {
+    "x": 93.3,
+    "y": 3.6,
+    "z": 28,
+    "dist": 40,
+    "pitch": 21,
+    "yaw": 14
+   },
+   "panel": {
+    "kind": "rules",
+    "rows": [
+     {
+      "icon": "🎁",
+      "label": "Start money",
+      "amount": "+€100"
+     },
+     {
+      "icon": "🏠",
+      "label": "Every resident",
+      "mid": "every day",
+      "amount": "+€20"
+     },
+     {
+      "icon": "💬",
+      "label": "Every comment",
+      "mid": "max 3 a day",
+      "amount": "+€10"
+     },
+     {
+      "icon": "💼",
+      "label": "With a job",
+      "mid": "every day",
+      "amount": "+€50"
+     }
+    ],
+    "at": [
+     0.3,
+     2.3,
+     4.4,
+     6.9
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "Everyone starts",
+      "with *€100!*"
+     ],
+     "t0": 72.4,
+     "t1": 74.4
+    },
+    {
+     "lines": [
+      "And every day, *every* resident",
+      "gets *€20…*"
+     ],
+     "t0": 74.4,
+     "t1": 76.5
+    },
+    {
+     "lines": [
+      "…plus *€10* for each comment,",
+      "up to *3* a day!"
+     ],
+     "t0": 76.5,
+     "t1": 79
+    },
+    {
+     "lines": [
+      "And with a job:",
+      "*€50* more every day!"
+     ],
+     "t0": 79,
+     "t1": 81.3
+    }
+   ]
+  },
+  {
+   "t0": 81.6,
+   "t1": 86.99999999999999,
+   "type": "bank",
+   "cam": {
+    "x": 30.5,
+    "y": 3,
+    "z": 5.3,
+    "dist": 30,
+    "pitch": 14,
+    "yaw": -10
+   },
+   "cam2": {
+    "x": 30.5,
+    "y": 3,
+    "z": 5.3,
+    "dist": 27,
+    "pitch": 13,
+    "yaw": -4
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "look"
+   },
+   "panel": {
+    "kind": "hires",
+    "icon": "🏦",
+    "title": "RICHEST RESIDENTS",
+    "rows": [
+     {
+      "handle": "Thomas",
+      "title": "€200",
+      "hue": 232
+     },
+     {
+      "handle": "doodle and arkey editz",
+      "title": "€190",
+      "hue": 38
+     },
+     {
+      "handle": "Not14redmi",
+      "title": "€180",
+      "hue": 139
+     },
+     {
+      "handle": "Ayden",
+      "title": "€170",
+      "hue": 94
+     },
+     {
+      "handle": "Mats",
+      "title": "€170",
+      "hue": 209
+     }
+    ],
+    "note": "Comment every day to earn more!"
+   },
+   "captions": [
+    {
+     "lines": [
+      "Today the bank paid",
+      "*€16,840* to *136* residents!"
+     ],
+     "t0": 81.69999999999999,
+     "t1": 84.29999999999998
+    },
+    {
+     "lines": [
+      "The richest resident:",
+      "*Thomas* with *€200!*"
+     ],
+     "t0": 84.29999999999998,
+     "t1": 86.69999999999999
+    }
+   ]
+  },
+  {
+   "t0": 86.99999999999999,
+   "t1": 93.79999999999998,
+   "type": "shopping",
+   "cam": {
+    "x": 50.2,
+    "y": 1.6,
+    "z": 10.8,
+    "dist": 9,
+    "pitch": 8,
+    "yaw": -10
+   },
+   "cam2": {
+    "x": 50.2,
+    "y": 1.6,
+    "z": 10.8,
+    "dist": 8,
+    "pitch": 7,
+    "yaw": 2
+   },
+   "panel": {
+    "kind": "greet",
+    "items": [
+     {
+      "author": "@AmiraliKhalilnezhad",
+      "text": "Can I get a new clothes pls and a shoes😂",
+      "hue": 87
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Amirali* wants new clothes",
+      "and *shoes…*"
+     ],
+     "t0": 87.09999999999998,
+     "t1": 89.29999999999998
+    },
+    {
+     "lines": [
+      "Paid from the",
+      "bank account: *−€60!*"
+     ],
+     "t0": 89.29999999999998,
+     "t1": 91.69999999999999
+    },
+    {
+     "lines": [
+      "Looking good, *Amirali!*"
+     ],
+     "t0": 91.69999999999999,
+     "t1": 93.49999999999999
+    }
+   ]
+  },
+  {
+   "t0": 93.79999999999998,
+   "t1": 98.59999999999998,
+   "type": "reply",
+   "cam": {
+    "x": 30.5,
+    "y": 1.7,
+    "z": 5.3,
+    "dist": 11,
+    "pitch": 7,
+    "yaw": 8
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "look"
+   },
+   "panel": {
+    "kind": "greet",
+    "items": [
+     {
+      "author": "@AyoImAhyan",
+      "text": "i am back and i donate 5k euros and i want a house a pool",
+      "hue": 315
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "*€5,000*, *Ayo?*",
+      "*Nice try!*"
+     ],
+     "t0": 93.89999999999998,
+     "t1": 95.89999999999998
+    },
+    {
+     "lines": [
+      "Your bank account only has",
+      "*€130!*"
+     ],
+     "t0": 95.89999999999998,
+     "t1": 98.29999999999998
+    }
+   ]
+  },
+  {
+   "t0": 98.59999999999998,
+   "t1": 103.39999999999998,
+   "type": "reply",
+   "cam": {
+    "x": 30.5,
+    "y": 1.7,
+    "z": 5.3,
+    "dist": 11,
+    "pitch": 7,
+    "yaw": 8
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "look"
+   },
+   "panel": {
+    "kind": "greet",
+    "items": [
+     {
+      "author": "@Bread-y89",
+      "text": "Can i be a homeless guy begging for euros pls give me euros",
+      "hue": 326
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "*Bread* wants to beg",
+      "for *euros…*"
+     ],
+     "t0": 98.69999999999997,
+     "t1": 100.69999999999997
+    },
+    {
+     "lines": [
+      "Good news: the *bank*",
+      "pays *everyone* now!"
+     ],
+     "t0": 100.69999999999997,
+     "t1": 103.09999999999998
+    }
+   ]
+  },
+  {
+   "t0": 103.39999999999998,
+   "t1": 107.99999999999997,
+   "type": "reply",
+   "cam": {
+    "x": 30.5,
+    "y": 1.7,
+    "z": 5.3,
+    "dist": 11,
+    "pitch": 7,
+    "yaw": 8
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "look"
+   },
+   "panel": {
+    "kind": "greet",
+    "items": [
+     {
+      "author": "@SymonBaldoza",
+      "text": "It's just 0.8 mile wide",
+      "hue": 314
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "\"Only\" *0.8 miles* wide, Symon?"
+     ],
+     "t0": 103.49999999999997,
+     "t1": 105.69999999999997
+    },
+    {
+     "lines": [
+      "Leo still says:",
+      "*no tornado!*"
+     ],
+     "t0": 105.69999999999997,
+     "t1": 107.69999999999997
+    }
+   ]
+  },
+  {
+   "t0": 107.99999999999997,
+   "t1": 112.49999999999997,
+   "type": "votes",
+   "cam": {
+    "x": 8,
+    "z": 0,
+    "dist": 150,
+    "pitch": 52,
+    "yaw": -8
+   },
+   "cam2": {
+    "x": 8,
+    "z": 0,
+    "dist": 138,
+    "pitch": 54,
+    "yaw": -2
+   },
+   "panel": {
+    "kind": "votes",
+    "title": "YOUR WISHES",
+    "rows": [
+     {
+      "icon": "🏫",
+      "name": "School",
+      "votes": 5
+     },
+     {
+      "icon": "🚓",
+      "name": "Police Station",
+      "votes": 4
+     },
+     {
+      "icon": "🚜",
+      "name": "Farm",
+      "votes": 3
+     },
+     {
+      "icon": "🪖",
+      "name": "Military Base",
+      "votes": 3
+     },
+     {
+      "icon": "🖥️",
+      "name": "AI Data Center",
+      "votes": 2
+     },
+     {
+      "icon": "🛍️",
+      "name": "Shopping Mall",
+      "votes": 2
+     }
+    ]
+   },
+   "captions": [
+    {
+     "lines": [
+      "And what do you",
+      "want *next?*"
+     ],
+     "t0": 108.09999999999997,
+     "t1": 110.09999999999997
+    },
+    {
+     "lines": [
+      "The *school* is in the lead!"
+     ],
+     "t0": 110.09999999999997,
+     "t1": 112.49999999999997
+    }
+   ]
+  },
+  {
+   "t0": 112.49999999999997,
+   "t1": 119.59999999999998,
+   "type": "goal",
+   "cam": {
+    "x": 0,
+    "z": 10,
+    "dist": 260,
+    "pitch": 58,
+    "yaw": 0
+   },
+   "cam2": {
+    "x": 0,
+    "z": 10,
+    "dist": 240,
+    "pitch": 58,
+    "yaw": 0
+   },
+   "panel": {
+    "kind": "goal",
+    "title": "SCHOOL FUND",
+    "cur": 15123,
+    "target": 120000,
+    "money": true,
+    "unit": ""
+   },
+   "captions": [
+    {
+     "lines": [
+      "The school costs",
+      "*€120,000.*"
+     ],
+     "t0": 112.59999999999997,
+     "t1": 114.99999999999997
+    },
+    {
+     "lines": [
+      "The school fund",
+      "already has *€15,123!*"
+     ],
+     "t0": 114.99999999999997,
+     "t1": 117.19999999999997
+    },
+    {
+     "lines": [
+      "Keep subscribing,",
+      "and we can *build it!*"
+     ],
+     "t0": 117.19999999999997,
+     "t1": 119.59999999999998
+    }
+   ]
+  },
+  {
+   "t0": 119.59999999999998,
+   "t1": 125.09999999999998,
+   "type": "outro",
+   "cam": {
+    "x": 29.6,
+    "y": 2.2,
+    "z": 6.1,
+    "dist": 25,
+    "pitch": 10,
+    "yaw": 6
+   },
+   "cam2": {
+    "x": 29.6,
+    "y": 2.2,
+    "z": 6.1,
+    "dist": 23,
+    "pitch": 9,
+    "yaw": 0
+   },
+   "actor": {
+    "x": 30.5,
+    "z": 5.3,
+    "ry": 0,
+    "anim": "wave"
+   },
+   "captions": [
+    {
+     "lines": [
+      "Who should lead",
+      "*Leoville?*"
+     ],
+     "t0": 119.69999999999997,
+     "t1": 122.09999999999998
+    },
+    {
+     "lines": [
+      "Vote in the",
+      "*comments!*"
+     ],
+     "t0": 122.09999999999998,
+     "t1": 124.49999999999999
+    }
+   ]
+  }
+ ],
+ "tracks": {
+  "cash": [
+   [
+    0,
+    7093
+   ],
+   [
+    21.399999999999995,
+    7093
+   ],
+   [
+    22.699999999999996,
+    22206
+   ],
+   [
+    23.65,
+    22206
+   ],
+   [
+    24.25,
+    19206
+   ],
+   [
+    25.95,
+    19206
+   ],
+   [
+    26.55,
+    16206
+   ],
+   [
+    47.05000000000001,
+    16206
+   ],
+   [
+    47.65000000000001,
+    15206
+   ]
+  ],
+  "residents": [
+   [
+    0,
+    122
+   ],
+   [
+    17.8,
+    122
+   ],
+   [
+    18.8,
+    137
+   ]
+  ],
+  "housing": [
+   [
+    0,
+    214
+   ],
+   [
+    23.599999999999998,
+    214
+   ],
+   [
+    24.099999999999998,
+    220
+   ],
+   [
+    25.9,
+    220
+   ],
+   [
+    26.4,
+    226
+   ]
+  ]
+ },
+ "tags": [
+  {
+   "x": 80.5,
+   "y": 3,
+   "z": 31.2,
+   "text": "Minijr",
+   "sub": "@Arvinteeluck",
+   "t0": 24.099999999999998,
+   "t1": 25.4
+  },
+  {
+   "x": -27.5,
+   "y": 3,
+   "z": 31.2,
+   "text": "Terry",
+   "sub": "@terrywu4753",
+   "t0": 26.4,
+   "t1": 27.7
+  },
+  {
+   "x": 97.7,
+   "y": 3,
+   "z": 8.4,
+   "text": "LouiePlayz",
+   "sub": "roommate",
+   "t0": 35.7,
+   "t1": 40.10000000000001
+  },
+  {
+   "x": 50.2,
+   "y": 3,
+   "z": 7.4,
+   "text": "Ayo",
+   "t0": 40.70000000000001,
+   "t1": 45.70000000000001
+  },
+  {
+   "x": 52.5,
+   "y": 3,
+   "z": 7.9,
+   "text": "Alge-Bruh",
+   "t0": 41.05000000000001,
+   "t1": 45.70000000000001
+  },
+  {
+   "x": 54.800000000000004,
+   "y": 3,
+   "z": 7.4,
+   "text": "Ivy Channel",
+   "t0": 41.40000000000001,
+   "t1": 45.70000000000001
+  },
+  {
+   "x": -96.5,
+   "y": 4.5,
+   "z": 60,
+   "text": "Idea: @Not14Redmi-t5o",
+   "t0": 47.60000000000001,
+   "t1": 52.90000000000001
+  }
+ ],
+ "cars": false,
+ "people": [
+  {
+   "id": "@ecaterinabadarau9859",
+   "name": "Ecaterina",
+   "handle": "@ecaterinabadarau9859",
+   "x": 28.8,
+   "z": 5.8999999999999995,
+   "ry": 0.102,
+   "colors": {
+    "hood": "#e2523a",
+    "hat": "#2f6fd6",
+    "pants": "#3a3f4d",
+    "skin": "#f1c6a0",
+    "hair": "#3b2a1e"
+   },
+   "at": null
+  },
+  {
+   "id": "@ORBIT12367",
+   "name": "ExtTalCat",
+   "handle": "@ORBIT12367",
+   "x": 32.2,
+   "z": 5.8999999999999995,
+   "ry": -0.102,
+   "colors": {
+    "hood": "#e2523a",
+    "hat": "#2f6fd6",
+    "pants": "#3a3f4d",
+    "skin": "#f1c6a0",
+    "hair": "#3b2a1e"
+   },
+   "at": null
+  },
+  {
+   "id": "@Yasmin-h5o",
+   "name": "Kalina",
+   "handle": "@Yasmin-h5o",
+   "x": 27.1,
+   "z": 6.6,
+   "ry": 0.204,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "at": null
+  },
+  {
+   "id": "@Oceangreen_ninye",
+   "name": "Joshua",
+   "handle": "@Oceangreen_ninye",
+   "x": 11.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@YoanKobler-z1k",
+   "name": "Yoan",
+   "handle": "@YoanKobler-z1k",
+   "x": 51.35,
+   "z": 5.6000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@Someromeroboboboi",
+   "name": "Gabor",
+   "handle": "@Someromeroboboboi",
+   "x": 53.65,
+   "z": 6.1000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "at": null
+  },
+  {
+   "id": "@EverlightEverligh",
+   "name": "Everlight",
+   "handle": "@EverlightEverligh",
+   "x": 55.95,
+   "z": 5.6000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#f08a24",
+    "hat": "#8a6fb8",
+    "pants": "#3e5a8a",
+    "skin": "#f0c7a0",
+    "hair": "#e2c178"
+   },
+   "at": null
+  },
+  {
+   "id": "@JoeEdwards-t7c",
+   "name": "Joe",
+   "handle": "@JoeEdwards-t7c",
+   "x": -12.5,
+   "z": 8.6,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@Iknowlightyagamiiskira",
+   "name": "Iknowlightyagamiiskira",
+   "handle": "@Iknowlightyagamiiskira",
+   "x": 80.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@Not14Redmi-t5o",
+   "name": "Not14redmi",
+   "handle": "@Not14Redmi-t5o",
+   "x": 49.050000000000004,
+   "z": 5.6000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#8a6fb8",
+    "hat": "#ffd24a",
+    "pants": "#2e4a6b",
+    "skin": "#d9a878",
+    "hair": "#1d1712"
+   },
+   "at": null
+  },
+  {
+   "id": "@tanja3349",
+   "name": "Tanja",
+   "handle": "@tanja3349",
+   "x": 58.25,
+   "z": 6.1000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@JonahMayer-y9y",
+   "name": "PWR_Jonah",
+   "handle": "@JonahMayer-y9y",
+   "x": 60.550000000000004,
+   "z": 5.6000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "at": null
+  },
+  {
+   "id": "@MegaYanti-x2v",
+   "name": "MegaYanti",
+   "handle": "@MegaYanti-x2v",
+   "x": -27.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#f08a24",
+    "hat": "#8a6fb8",
+    "pants": "#3e5a8a",
+    "skin": "#f0c7a0",
+    "hair": "#e2c178"
+   },
+   "at": null
+  },
+  {
+   "id": "@thomasrichardson8510",
+   "name": "Thomas",
+   "handle": "@thomasrichardson8510",
+   "x": 95.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@Niky-v21",
+   "name": "Niky",
+   "handle": "@Niky-v21",
+   "x": -42.5,
+   "z": 9.6,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@matsdeclercq-m5c",
+   "name": "Mats",
+   "handle": "@matsdeclercq-m5c",
+   "x": 110.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#f08a24",
+    "hat": "#8a6fb8",
+    "pants": "#3e5a8a",
+    "skin": "#f0c7a0",
+    "hair": "#e2c178"
+   },
+   "at": null
+  },
+  {
+   "id": "@Bread-y89",
+   "name": "Bread",
+   "handle": "@Bread-y89",
+   "x": -57.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@TJ-HAM",
+   "name": "TJ",
+   "handle": "@TJ-HAM",
+   "x": -10.3,
+   "z": 8.4,
+   "ry": -0.3,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@UserFromRO",
+   "name": "UserFromRO",
+   "handle": "@UserFromRO",
+   "x": 125.5,
+   "z": 7.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "at": null
+  },
+  {
+   "id": "@salihkeremince1475",
+   "name": "Salih",
+   "handle": "@salihkeremince1475",
+   "x": 26.5,
+   "z": 31.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@sanulatesade",
+   "name": "Sanulatesade",
+   "handle": "@sanulatesade",
+   "x": 41.5,
+   "z": 31.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "at": null
+  },
+  {
+   "id": "@iainmcdowall7943",
+   "name": "Iain",
+   "handle": "@iainmcdowall7943",
+   "x": 55.95,
+   "z": 3.8000000000000003,
+   "ry": 0,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@cnaaitsirh",
+   "name": "cnaaitsirh",
+   "handle": "@cnaaitsirh",
+   "x": 11.5,
+   "z": 33.6,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#f08a24",
+    "hat": "#8a6fb8",
+    "pants": "#3e5a8a",
+    "skin": "#f0c7a0",
+    "hair": "#e2c178"
+   },
+   "at": null
+  },
+  {
+   "id": "@bobduur",
+   "name": "Bob",
+   "handle": "@bobduur",
+   "x": -80,
+   "z": -92.8,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@tamineeshinasharkey7057",
+   "name": "Taminee",
+   "handle": "@tamineeshinasharkey7057",
+   "x": 112.7,
+   "z": 8.4,
+   "ry": -0.3,
+   "colors": {
+    "hood": "#8a6fb8",
+    "hat": "#ffd24a",
+    "pants": "#2e4a6b",
+    "skin": "#d9a878",
+    "hair": "#1d1712"
+   },
+   "at": null
+  },
+  {
+   "id": "@ishan_the_rial_frend",
+   "name": "Ishan",
+   "handle": "@ishan_the_rial_frend",
+   "x": 53.65,
+   "z": 4.300000000000001,
+   "ry": 0,
+   "colors": {
+    "hood": "#8a6fb8",
+    "hat": "#ffd24a",
+    "pants": "#2e4a6b",
+    "skin": "#d9a878",
+    "hair": "#1d1712"
+   },
+   "at": null
+  },
+  {
+   "id": "@VeeranuchKaewkabthong",
+   "name": "Veeranuch",
+   "handle": "@VeeranuchKaewkabthong",
+   "x": 58.25000000000001,
+   "z": 3.8000000000000003,
+   "ry": 0,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@Kalilay77Yt",
+   "name": "Kalilay",
+   "handle": "@Kalilay77Yt",
+   "x": 56.5,
+   "z": 31.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#f08a24",
+    "hat": "#8a6fb8",
+    "pants": "#3e5a8a",
+    "skin": "#f0c7a0",
+    "hair": "#e2c178"
+   },
+   "at": null
+  },
+  {
+   "id": "@camillehanton7279",
+   "name": "Camille",
+   "handle": "@camillehanton7279",
+   "x": -12.5,
+   "z": 31.2,
+   "ry": -0.25,
+   "colors": {
+    "hood": "#8a6fb8",
+    "hat": "#ffd24a",
+    "pants": "#2e4a6b",
+    "skin": "#d9a878",
+    "hair": "#1d1712"
+   },
+   "at": null
+  },
+  {
+   "id": "@neleski",
+   "name": "neleski",
+   "handle": "@neleski",
+   "x": 110.1,
+   "z": 8.8,
+   "ry": -0.2,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@Aydensayshi1",
+   "name": "Ayden",
+   "handle": "@Aydensayshi1",
+   "x": 46.75,
+   "z": 5.6000000000000005,
+   "ry": 0,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   },
+   "at": null
+  },
+  {
+   "id": "@AmiraliKhalilnezhad",
+   "name": "Amirali",
+   "handle": "@AmiraliKhalilnezhad",
+   "x": 50.2,
+   "z": 4.300000000000001,
+   "ry": 0,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "gone": 86.99999999999999,
+   "at": null
+  },
+  {
+   "id": "@illegal_football_player",
+   "name": "illegal football player",
+   "handle": "@illegal_football_player",
+   "x": 60.550000000000004,
+   "z": 3.8000000000000003,
+   "ry": 0,
+   "colors": {
+    "hood": "#8a6fb8",
+    "hat": "#ffd24a",
+    "pants": "#2e4a6b",
+    "skin": "#d9a878",
+    "hair": "#1d1712"
+   },
+   "at": null
+  },
+  {
+   "id": "@Arvinteeluck",
+   "name": "Minijr",
+   "handle": "@Arvinteeluck",
+   "x": 80.5,
+   "z": 31.2,
+   "ry": -0.25,
+   "at": 23.999999999999996,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   }
+  },
+  {
+   "id": "@terrywu4753",
+   "name": "Terry",
+   "handle": "@terrywu4753",
+   "x": -27.5,
+   "z": 31.2,
+   "ry": -0.25,
+   "at": 26.299999999999997,
+   "colors": {
+    "hood": "#ef7fb0",
+    "hat": "#46a36a",
+    "pants": "#34405a",
+    "skin": "#7a4f33",
+    "hair": "#120c08"
+   }
+  },
+  {
+   "id": "@LouiePlayz235",
+   "name": "LouiePlayz",
+   "handle": "@LouiePlayz235",
+   "x": 97.7,
+   "z": 8.4,
+   "ry": -0.3,
+   "at": 35.5,
+   "colors": {
+    "hood": "#8a6fb8",
+    "hat": "#ffd24a",
+    "pants": "#2e4a6b",
+    "skin": "#d9a878",
+    "hair": "#1d1712"
+   }
+  },
+  {
+   "id": "@AyoImAhyan",
+   "name": "Ayo",
+   "handle": "@AyoImAhyan",
+   "x": 50.2,
+   "z": 7.4,
+   "ry": 0,
+   "at": 40.50000000000001,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   }
+  },
+  {
+   "id": "@APOINT-1414",
+   "name": "Alge-Bruh",
+   "handle": "@APOINT-1414",
+   "x": 52.5,
+   "z": 7.9,
+   "ry": 0,
+   "at": 40.85000000000001,
+   "colors": {
+    "hood": "#f08a24",
+    "hat": "#8a6fb8",
+    "pants": "#3e5a8a",
+    "skin": "#f0c7a0",
+    "hair": "#e2c178"
+   }
+  },
+  {
+   "id": "@kho7664",
+   "name": "Ivy Channel",
+   "handle": "@kho7664",
+   "x": 54.800000000000004,
+   "z": 7.4,
+   "ry": 0,
+   "at": 41.20000000000001,
+   "colors": {
+    "hood": "#46a36a",
+    "hat": "#e85a8c",
+    "pants": "#4a3a2c",
+    "skin": "#a8744d",
+    "hair": "#120c08"
+   }
+  },
+  {
+   "id": "@AmiraliKhalilnezhad",
+   "name": "Amirali",
+   "handle": "@AmiraliKhalilnezhad",
+   "x": 50.2,
+   "z": 10.8,
+   "ry": 0,
+   "colors": {
+    "hood": "#3d9bd6",
+    "hat": "#f08a24",
+    "pants": "#2f3542",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "gone": 89.59999999999998,
+   "at": 87.04999999999998,
+   "keep": false
+  },
+  {
+   "id": "@AmiraliKhalilnezhad",
+   "name": "Amirali",
+   "handle": "@AmiraliKhalilnezhad",
+   "x": 50.2,
+   "z": 10.8,
+   "ry": 0,
+   "colors": {
+    "hood": "#ffd24a",
+    "hat": "#1d2233",
+    "pants": "#2f6fd6",
+    "skin": "#f4d6b8",
+    "hair": "#b5672e"
+   },
+   "at": 89.59999999999998
+  }
+ ],
+ "buildings": [
+  {
+   "id": 0,
+   "type": "cottage",
+   "x": 30,
+   "z": 0,
+   "day": 0,
+   "at": null
+  },
+  {
+   "id": 1,
+   "type": "sign",
+   "text": "Leoville",
+   "x": -84,
+   "z": 16.8,
+   "ry": -0.6,
+   "day": 0,
+   "at": null
+  },
+  {
+   "id": 2,
+   "i": 0,
+   "j": 0,
+   "x": 7.5,
+   "z": 0,
+   "day": 1,
+   "seed": 208,
+   "type": "house",
+   "cap": 6,
+   "owner": "@Oceangreen_ninye",
+   "sign": {
+    "icon": "🏠",
+    "name": "Joshua's house",
+    "handle": "@Oceangreen_ninye"
+   },
+   "at": null
+  },
+  {
+   "id": 3,
+   "i": 3,
+   "j": 0,
+   "x": 52.5,
+   "z": 0,
+   "day": 1,
+   "seed": 72,
+   "type": "block",
+   "cap": 120,
+   "at": null
+  },
+  {
+   "id": 4,
+   "i": -1,
+   "j": 0,
+   "x": -16.5,
+   "z": 0,
+   "day": 2,
+   "seed": 280,
+   "type": "planehouse",
+   "cap": 6,
+   "owner": "@JoeEdwards-t7c",
+   "sign": {
+    "icon": "✈️",
+    "name": "Joe's plane house",
+    "handle": "@JoeEdwards-t7c"
+   },
+   "at": null
+  },
+  {
+   "id": 5,
+   "i": 4,
+   "j": 0,
+   "x": 76.5,
+   "z": 0,
+   "day": 2,
+   "seed": 775,
+   "type": "villa",
+   "cap": 6,
+   "owner": "@Iknowlightyagamiiskira",
+   "sign": {
+    "icon": "🏡",
+    "name": "Iknowlightyagamiiskira's big house",
+    "handle": "@Iknowlightyagamiiskira"
+   },
+   "at": null
+  },
+  {
+   "id": 6,
+   "i": -2,
+   "j": 0,
+   "x": -31.5,
+   "z": 0,
+   "day": 3,
+   "seed": 723,
+   "type": "house",
+   "cap": 6,
+   "owner": "@MegaYanti-x2v",
+   "sign": {
+    "icon": "🏠",
+    "name": "MegaYanti's house",
+    "handle": "@MegaYanti-x2v"
+   },
+   "at": null
+  },
+  {
+   "id": 7,
+   "i": 5,
+   "j": 0,
+   "x": 91.5,
+   "z": 0,
+   "day": 3,
+   "seed": 134,
+   "type": "bungalow",
+   "cap": 6,
+   "owner": "@thomasrichardson8510",
+   "sign": {
+    "icon": "🏠",
+    "name": "Thomas's bungalow",
+    "handle": "@thomasrichardson8510"
+   },
+   "at": null
+  },
+  {
+   "id": 8,
+   "i": -3,
+   "j": 0,
+   "x": -46.5,
+   "z": 0,
+   "day": 3,
+   "seed": 658,
+   "type": "mansion",
+   "cap": 6,
+   "owner": "@Niky-v21",
+   "sign": {
+    "icon": "🏛️",
+    "name": "Niky's mansion",
+    "handle": "@Niky-v21"
+   },
+   "at": null
+  },
+  {
+   "id": 9,
+   "i": 6,
+   "j": 0,
+   "x": 106.5,
+   "z": 0,
+   "day": 3,
+   "seed": 300,
+   "type": "robothouse",
+   "cap": 6,
+   "owner": "@matsdeclercq-m5c",
+   "sign": {
+    "icon": "🤖",
+    "name": "Mats's robot house",
+    "handle": "@matsdeclercq-m5c"
+   },
+   "at": null
+  },
+  {
+   "id": 10,
+   "i": -4,
+   "j": 0,
+   "x": -61.5,
+   "z": 0,
+   "day": 3,
+   "seed": 830,
+   "type": "bunker",
+   "cap": 6,
+   "owner": "@Bread-y89",
+   "sign": {
+    "icon": "☢️",
+    "name": "Bread's bunker",
+    "handle": "@Bread-y89"
+   },
+   "at": null
+  },
+  {
+   "id": 11,
+   "type": "pump",
+   "x": -88.5,
+   "z": 46,
+   "ry": -0.4,
+   "day": 3,
+   "sign": {
+    "icon": "🚰",
+    "name": "Water Pump",
+    "handle": "idea: @Not14Redmi-t5o"
+   },
+   "at": null
+  },
+  {
+   "id": 12,
+   "i": 7,
+   "j": 0,
+   "x": 121.5,
+   "z": 0,
+   "day": 4,
+   "seed": 358,
+   "type": "carhouse",
+   "cap": 6,
+   "owner": "@UserFromRO",
+   "sign": {
+    "icon": "🏎️",
+    "name": "UserFromRO's M5 house",
+    "handle": "@UserFromRO"
+   },
+   "at": null
+  },
+  {
+   "id": 13,
+   "i": 1,
+   "j": 1,
+   "x": 22.5,
+   "z": 24,
+   "day": 4,
+   "seed": 813,
+   "type": "villa",
+   "cap": 6,
+   "owner": "@salihkeremince1475",
+   "sign": {
+    "icon": "🏡",
+    "name": "Salih's villa",
+    "handle": "@salihkeremince1475"
+   },
+   "at": null
+  },
+  {
+   "id": 14,
+   "i": 2,
+   "j": 1,
+   "x": 37.5,
+   "z": 24,
+   "day": 4,
+   "seed": 147,
+   "type": "house",
+   "cap": 6,
+   "owner": "@sanulatesade",
+   "sign": {
+    "icon": "🏠",
+    "name": "Sanulatesade's house",
+    "handle": "@sanulatesade"
+   },
+   "at": null
+  },
+  {
+   "id": 15,
+   "type": "yard",
+   "x": 91.5,
+   "z": 0,
+   "day": 4,
+   "extras": [
+    "fence",
+    "court"
+   ],
+   "at": null
+  },
+  {
+   "id": 16,
+   "i": 0,
+   "j": 1,
+   "x": 7.5,
+   "z": 24,
+   "day": 5,
+   "seed": 403,
+   "type": "mansion",
+   "cap": 6,
+   "owner": "@cnaaitsirh",
+   "sign": {
+    "icon": "🏛️",
+    "name": "cnaaitsirh's mansion",
+    "handle": "@cnaaitsirh"
+   },
+   "at": null
+  },
+  {
+   "id": 17,
+   "x": -84,
+   "z": -100,
+   "ry": 0.5,
+   "day": 5,
+   "seed": 418,
+   "type": "cabin",
+   "cap": 6,
+   "owner": "@bobduur",
+   "sign": {
+    "icon": "⛰️",
+    "name": "Bob's mountain cabin",
+    "handle": "@bobduur"
+   },
+   "at": null
+  },
+  {
+   "id": 18,
+   "type": "yard",
+   "x": 106.5,
+   "z": 0,
+   "day": 5,
+   "extras": [
+    "statue"
+   ],
+   "at": null
+  },
+  {
+   "id": 19,
+   "type": "memorial",
+   "x": 17,
+   "z": 6.2,
+   "day": 5,
+   "sign": {
+    "icon": "🌷",
+    "name": "In loving memory",
+    "handle": "Mats' grandparents"
+   },
+   "at": null
+  },
+  {
+   "id": 20,
+   "i": 3,
+   "j": 1,
+   "x": 52.5,
+   "z": 24,
+   "day": 6,
+   "seed": 987,
+   "type": "house",
+   "cap": 6,
+   "owner": "@Kalilay77Yt",
+   "sign": {
+    "icon": "🚜",
+    "name": "Kalilay's farm home",
+    "handle": "@Kalilay77Yt"
+   },
+   "farm": true,
+   "at": null
+  },
+  {
+   "id": 21,
+   "i": -1,
+   "j": 1,
+   "x": -16.5,
+   "z": 24,
+   "day": 6,
+   "seed": 131,
+   "type": "house",
+   "cap": 6,
+   "owner": "@camillehanton7279",
+   "sign": {
+    "icon": "💚",
+    "name": "Camille's green house",
+    "handle": "@camillehanton7279"
+   },
+   "wall": "#8fd27a",
+   "roof": "#3f8f4e",
+   "at": null
+  },
+  {
+   "id": 22,
+   "type": "yard",
+   "x": 91.5,
+   "z": 0,
+   "day": 6,
+   "extras": [
+    "vi"
+   ],
+   "at": null
+  },
+  {
+   "id": 23,
+   "i": 4,
+   "j": 1,
+   "x": 76.5,
+   "z": 24,
+   "day": 7,
+   "seed": 213,
+   "type": "house",
+   "cap": 6,
+   "owner": "@Arvinteeluck",
+   "sign": {
+    "icon": "🏠",
+    "name": "Minijr's house",
+    "handle": "@Arvinteeluck"
+   },
+   "at": 23.599999999999998
+  },
+  {
+   "id": 24,
+   "i": -2,
+   "j": 1,
+   "x": -31.5,
+   "z": 24,
+   "day": 7,
+   "seed": 881,
+   "type": "house",
+   "cap": 6,
+   "owner": "@terrywu4753",
+   "sign": {
+    "icon": "🏠",
+    "name": "Terry's house",
+    "handle": "@terrywu4753"
+   },
+   "at": 25.9
+  },
+  {
+   "id": 25,
+   "type": "waterwheel",
+   "x": -96.5,
+   "z": 58,
+   "ry": 0,
+   "day": 7,
+   "sign": {
+    "icon": "💧",
+    "name": "Waterwheel",
+    "handle": "idea: @Not14Redmi-t5o"
+   },
+   "at": 47.00000000000001
+  },
+  {
+   "id": 26,
+   "i": 5,
+   "j": 1,
+   "x": 91.5,
+   "z": 24,
+   "day": 7,
+   "seed": 731,
+   "type": "bank",
+   "sign": {
+    "icon": "🏦",
+    "name": "Leoville Bank",
+    "handle": "an account for everyone"
+   },
+   "at": 68.60000000000001
+  }
+ ],
+ "tiles": [
+  {
+   "k": "c0",
+   "x": 32.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c1",
+   "x": 17.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c2",
+   "x": 2.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c3",
+   "x": -12.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c4",
+   "x": -27.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c5",
+   "x": -42.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c6",
+   "x": -57.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c7",
+   "x": -72.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "grow": -1,
+   "at": null
+  },
+  {
+   "k": "c8",
+   "x": 30,
+   "z": 7,
+   "w": 2.6,
+   "d": 4.4,
+   "cobble": true,
+   "at": null
+  },
+  {
+   "k": "c40",
+   "x": 47.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "at": null
+  },
+  {
+   "k": "c55",
+   "x": 62.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "at": null
+  },
+  {
+   "k": "c70",
+   "x": 77.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "at": null
+  },
+  {
+   "k": "c85",
+   "x": 92.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "at": null
+  },
+  {
+   "k": "c100",
+   "x": 107.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "at": null
+  },
+  {
+   "k": "c115",
+   "x": 122.5,
+   "z": 12,
+   "w": 15,
+   "d": 6,
+   "cobble": true,
+   "at": null
+  }
+ ],
+ "island": {
+  "R": 290,
+  "pts": [
+   [
+    318.9,
+    0
+   ],
+   [
+    317.7,
+    20.8
+   ],
+   [
+    313.4,
+    41.3
+   ],
+   [
+    306.4,
+    60.9
+   ],
+   [
+    297.2,
+    79.6
+   ],
+   [
+    286.4,
+    97.2
+   ],
+   [
+    274.5,
+    113.7
+   ],
+   [
+    262.1,
+    129.2
+   ],
+   [
+    249.4,
+    144
+   ],
+   [
+    236.7,
+    158.2
+   ],
+   [
+    224.2,
+    172
+   ],
+   [
+    211.6,
+    185.5
+   ],
+   [
+    198.8,
+    198.8
+   ],
+   [
+    185.6,
+    211.7
+   ],
+   [
+    171.8,
+    223.9
+   ],
+   [
+    157.2,
+    235.3
+   ],
+   [
+    141.8,
+    245.6
+   ],
+   [
+    125.4,
+    254.4
+   ],
+   [
+    108.3,
+    261.5
+   ],
+   [
+    90.6,
+    266.9
+   ],
+   [
+    72.5,
+    270.7
+   ],
+   [
+    54.3,
+    272.9
+   ],
+   [
+    36.1,
+    273.9
+   ],
+   [
+    18,
+    274
+   ],
+   [
+    0,
+    273.6
+   ],
+   [
+    -17.9,
+    273
+   ],
+   [
+    -35.9,
+    272.5
+   ],
+   [
+    -54.1,
+    272.2
+   ],
+   [
+    -72.8,
+    271.9
+   ],
+   [
+    -92.1,
+    271.4
+   ],
+   [
+    -112,
+    270.4
+   ],
+   [
+    -132.4,
+    268.4
+   ],
+   [
+    -152.9,
+    264.9
+   ],
+   [
+    -173.3,
+    259.3
+   ],
+   [
+    -192.9,
+    251.4
+   ],
+   [
+    -211.3,
+    240.9
+   ],
+   [
+    -227.7,
+    227.7
+   ],
+   [
+    -241.8,
+    212.1
+   ],
+   [
+    -253.2,
+    194.3
+   ],
+   [
+    -261.6,
+    174.8
+   ],
+   [
+    -267.2,
+    154.3
+   ],
+   [
+    -270.1,
+    133.2
+   ],
+   [
+    -270.8,
+    112.2
+   ],
+   [
+    -269.9,
+    91.6
+   ],
+   [
+    -267.9,
+    71.8
+   ],
+   [
+    -265.6,
+    52.8
+   ],
+   [
+    -263.4,
+    34.7
+   ],
+   [
+    -261.8,
+    17.2
+   ],
+   [
+    -261.1,
+    0
+   ],
+   [
+    -261.1,
+    -17.1
+   ],
+   [
+    -261.7,
+    -34.4
+   ],
+   [
+    -262.5,
+    -52.2
+   ],
+   [
+    -263.1,
+    -70.5
+   ],
+   [
+    -262.9,
+    -89.2
+   ],
+   [
+    -261.4,
+    -108.3
+   ],
+   [
+    -258.1,
+    -127.3
+   ],
+   [
+    -252.9,
+    -146
+   ],
+   [
+    -245.5,
+    -164
+   ],
+   [
+    -236,
+    -181.1
+   ],
+   [
+    -224.5,
+    -196.9
+   ],
+   [
+    -211.3,
+    -211.3
+   ],
+   [
+    -196.8,
+    -224.4
+   ],
+   [
+    -181.3,
+    -236.2
+   ],
+   [
+    -165,
+    -246.9
+   ],
+   [
+    -148.2,
+    -256.7
+   ],
+   [
+    -131.1,
+    -265.8
+   ],
+   [
+    -113.6,
+    -274.3
+   ],
+   [
+    -95.8,
+    -282.3
+   ],
+   [
+    -77.6,
+    -289.6
+   ],
+   [
+    -58.9,
+    -296
+   ],
+   [
+    -39.6,
+    -301.2
+   ],
+   [
+    -20,
+    -304.8
+   ],
+   [
+    0,
+    -306.4
+   ],
+   [
+    20,
+    -305.7
+   ],
+   [
+    39.8,
+    -302.5
+   ],
+   [
+    59,
+    -296.7
+   ],
+   [
+    77.3,
+    -288.4
+   ],
+   [
+    94.3,
+    -277.8
+   ],
+   [
+    109.9,
+    -265.4
+   ],
+   [
+    124.2,
+    -251.8
+   ],
+   [
+    137.1,
+    -237.4
+   ],
+   [
+    148.9,
+    -222.9
+   ],
+   [
+    160.2,
+    -208.7
+   ],
+   [
+    171.2,
+    -195.2
+   ],
+   [
+    182.4,
+    -182.4
+   ],
+   [
+    194.2,
+    -170.3
+   ],
+   [
+    207,
+    -158.8
+   ],
+   [
+    220.6,
+    -147.4
+   ],
+   [
+    235.1,
+    -135.7
+   ],
+   [
+    250.1,
+    -123.3
+   ],
+   [
+    265,
+    -109.8
+   ],
+   [
+    279.4,
+    -94.8
+   ],
+   [
+    292.3,
+    -78.3
+   ],
+   [
+    303.3,
+    -60.3
+   ],
+   [
+    311.6,
+    -41
+   ],
+   [
+    316.9,
+    -20.8
+   ]
+  ]
+ },
+ "river": [
+  [
+   -107.30000000000001,
+   -92.80000000000001
+  ],
+  [
+   -101,
+   -55
+  ],
+  [
+   -95,
+   -15
+  ],
+  [
+   -96,
+   25
+  ],
+  [
+   -103,
+   70
+  ],
+  [
+   -99,
+   120
+  ],
+  [
+   -100.6,
+   170
+  ],
+  [
+   -99.8,
+   220
+  ],
+  [
+   -94.7,
+   268.5
+  ]
+ ],
+ "tentField": {
+  "x": -32,
+  "z": 30
+ },
+ "townhall": {
+  "x": 30,
+  "z": 0
+ },
+ "clear": [
+  {
+   "x": -32,
+   "z": 30,
+   "r": 26
+  },
+  {
+   "x": 15,
+   "z": 6,
+   "r": 80
+  },
+  {
+   "x": -88.5,
+   "z": 46,
+   "r": 13
+  }
+ ],
+ "cityBox": {
+  "x0": -88,
+  "x1": 139.5,
+  "z0": -16,
+  "z1": 24
+ },
+ "residentsHome": 51,
+ "summary": {
+  "before": 122,
+  "after": 137,
+  "gained": 15,
+  "income": 15113,
+  "cash": 15206,
+  "housing": 226,
+  "built": 4,
+  "queue": 0,
+  "roommates": [],
+  "ownHouses": [
+   "@Arvinteeluck",
+   "@terrywu4753",
+   "@LouiePlayz235"
+  ],
+  "wishes": [
+   "School 5",
+   "Police Station 4",
+   "Farm 3",
+   "military base 3",
+   "AI data center 2",
+   "shopping mall 2",
+   "apartment block 2",
+   "pool 2",
+   "power plant 2",
+   "football field 1",
+   "market 1",
+   "factory 1",
+   "LeoBurg 1",
+   "doodles foods 1",
+   "nuclear power plant 1",
+   "Hospital 1",
+   "gold mine 1",
+   "airport 1",
+   "Comment Spam Contest 1",
+   "Bank 1",
+   "waterwheel 1",
+   "restaurant 1",
+   "metal detector 1",
+   "van 1",
+   "Amazon center 1",
+   "Denny McDaniels diner 1",
+   "dock 1",
+   "water fountains 1",
+   "Banana Store 1",
+   "Boutique 1",
+   "robots 1",
+   "Kebab Shop 1",
+   "Anime Art Mascine 1",
+   "Burger Joint 1"
+  ],
+  "jobs": [
+   "@APOINT-1414:leader"
+  ],
+  "election": [
+   "@Iknowlightyagamiiskira",
+   "@Divish26",
+   "@illegal_football_player",
+   "@Alex-o7z6q",
+   "@doodleandarkeyeditzYT",
+   "@Kalilay77Yt",
+   "@AmboAmarD",
+   "@APOINT-1414"
+  ]
+ }
+}
